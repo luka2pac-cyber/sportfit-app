@@ -4490,7 +4490,7 @@ const T = {
     lyle_gbr_pills:[['3-4×','/ sett.'],['Upper/Lower',''],['6-8 sett.','']],
     lyle_btn:'Lyle McDonald GBR', lyle_sub:'Generic Bulking Routine — Upper/Lower 3-4 giorni',
     uo_btn:'Lyle McDonald Upper-Lower-Full Body', uo_sub:'Upper / Lower / Full Body — 3 giorni, 2 varianti',
-    uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate', dn_subtitle:'Donna · Avanzato', tls_menu_sub:'3 · 4 · 5 giorni / sett. · 8-10 reps · Forza & Definizione', level_donna_avz_1:'AVANZATO', level_donna_avz_2:'AVANZATO',
+    uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate', dn_subtitle:'Donna · Avanzato', dn_b_fb:'FULL BODY', tls_menu_sub:'3 · 4 · 5 giorni / sett. · 8-10 reps · Forza & Definizione', level_donna_avz_1:'AVANZATO', level_donna_avz_2:'AVANZATO',
     uomo_inter_1_label:'Lyle McDonald Upper-Lower-Full Body — Variante 1 (@1RIR)', uomo_inter_1_pills:[['3×','/ sett.'],['Upper/Lower/Full Body',''],['@1RIR','']], level_lyle_gbr:'INTERMEDIO', level_uomo_inter_1:'INTERMEDIO',
     uomo_inter_2_label:'Lyle McDonald Upper-Lower-Full Body — Variante 2 (Myo-Rep)', uomo_inter_2_pills:[['3×','/ sett.'],['Upper/Lower/Full Body',''],['Myo-Rep','']], level_uomo_inter_2:'INTERMEDIO',
     uo_my_title:'Come si fa il Myo-Rep', uo_my1:'Serie di attivazione: 15-12 ripetizioni (1-2 RIR)', uo_my2:'Poi 5 mini-serie da 5-3 ripetizioni con lo stesso peso', uo_my3:'Riposo 5-10 secondi dopo la serie di attivazione e tra le mini-serie', uo_my4:'Progressione: se fai tutte e 5 le mini-serie da 5 ripetizioni, aumenta il peso alla sessione successiva',
@@ -6271,7 +6271,7 @@ en:{
     lyle_gbr_pills:[['3-4×','/ week'],['Upper/Lower',''],['6-8 wks.','']],
     lyle_btn:'Lyle McDonald GBR', lyle_sub:'Generic Bulking Routine — Upper/Lower 3-4 days',
     uo_btn:'Lyle McDonald Upper-Lower-Full Body', uo_sub:'Upper / Lower / Full Body — 3 days, 2 variants',
-    uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate', dn_subtitle:'Women · Advanced', tls_menu_sub:'3 · 4 · 5 days / week · 8-10 reps · Strength & Definition', level_donna_avz_1:'ADVANCED', level_donna_avz_2:'ADVANCED',
+    uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate', dn_subtitle:'Women · Advanced', dn_b_fb:'FULL BODY', tls_menu_sub:'3 · 4 · 5 days / week · 8-10 reps · Strength & Definition', level_donna_avz_1:'ADVANCED', level_donna_avz_2:'ADVANCED',
     uomo_inter_1_label:'Lyle McDonald Upper-Lower-Full Body — Variant 1 (@1RIR)', uomo_inter_1_pills:[['3×','/ week'],['Upper/Lower/Full Body',''],['@1RIR','']], level_lyle_gbr:'INTERMEDIATE', level_uomo_inter_1:'INTERMEDIATE',
     uomo_inter_2_label:'Lyle McDonald Upper-Lower-Full Body — Variant 2 (Myo-Rep)', uomo_inter_2_pills:[['3×','/ week'],['Upper/Lower/Full Body',''],['Myo-Rep','']], level_uomo_inter_2:'INTERMEDIATE',
     uo_my_title:'How to do Myo-Reps', uo_my1:'Activation set: 15-12 reps (1-2 RIR)', uo_my2:'Then 5 mini-sets of 5-3 reps with the same weight', uo_my3:'Rest 5-10 seconds after the activation set and between mini-sets', uo_my4:'Progression: if you complete all 5 mini-sets of 5 reps, increase the weight next session',
@@ -7507,9 +7507,10 @@ const UOMO_FB2=[
 ];
 const _DN_REQ=e=>(e.img==='hip_thrust'||/Abdutt|Addutt/.test(e.it))?{...e,it:e.it.replace(' (facoltativo)',''),en:e.en.replace(' (optional)','')}:e;
 const DONNA_UPPER=[{img:'shoulder_press',it:'Shoulder Press con Manubri / Military Press / Shoulder Press alla Macchina',en:'Dumbbell Shoulder Press / Military Press / Machine Shoulder Press',s:2,r:'10-8 @1RIR'}].concat(UOMO_UPPER.slice(1));
-const DONNA_LOWER=UOMO_LOWER.map(_DN_REQ);
+const _DN_LEGEXT=e=>e.img==='leg_extension'&&e.en==='Leg Extension'?{...e,img:'lunges',it:'Bulgarian Split Squat / Affondi / Step-Up su Panca',en:'Bulgarian Split Squat / Lunges / Bench Step-Up'}:e;
+const DONNA_LOWER=UOMO_LOWER.map(_DN_REQ).map(_DN_LEGEXT);
 const _DN_A1=(e,n)=>(e.ss==='A'&&e.ssPos===1)?{...e,...n}:e;
-const DONNA_FB1=UOMO_FB1.map(_DN_REQ).map(e=>_DN_A1(e,{img:'shoulder_press',it:'A1 Spalle: Shoulder Press con Manubri / Military Press / Shoulder Press alla Macchina',en:'A1 Shoulders: Dumbbell Shoulder Press / Military Press / Machine Shoulder Press'}));
+const DONNA_FB1=UOMO_FB1.map(_DN_REQ).map(_DN_LEGEXT).map(e=>_DN_A1(e,{img:'shoulder_press',it:'A1 Spalle: Shoulder Press con Manubri / Military Press / Shoulder Press alla Macchina',en:'A1 Shoulders: Dumbbell Shoulder Press / Military Press / Machine Shoulder Press'}));
 const DONNA_FB2=UOMO_FB2.map(_DN_REQ).map(e=>_DN_A1(e,{img:'shoulder_press',it:'A1 Spalle: Shoulder Press alla Macchina',en:'A1 Shoulders: Machine Shoulder Press'}));
 const WORKOUTS_BASE = {
     // ── LPP ──────────────────────────────────────────────────────────────
@@ -9735,7 +9736,7 @@ function getWorkoutLocalized(wId){
         }else if(day.id==='tl_limbs_b'){badge=lang==='it'?'ARTI B':'LIMBS B';name=lang==='it'?'Gambe · Braccia':'Legs · Arms';
         }else if(day.id==='uomo_up'){badge=t('uo_b_up');name='';
         }else if(day.id==='uomo_lo'){badge=t('uo_b_lo');name='';
-        }else if(day.id==='uomo_fb'){badge=t('uo_b_fb');name='';
+        }else if(day.id==='uomo_fb'){badge=(baseId==='donna_avz_1'||baseId==='donna_avz_2')?t('dn_b_fb'):t('uo_b_fb');name='';
         }else if(day.id==='lyle_ua'){badge=lang==='it'?'UPPER':'UPPER';name=lang==='it'?'Upper — Petto · Schiena · Spalle · Braccia':'Upper — Chest · Back · Shoulders · Arms';
         }else if(day.id==='lyle_la'){badge=lang==='it'?'LOWER':'LOWER';name=lang==='it'?'Lower — Gambe · Polpacci':'Lower — Legs · Calves';
         }else if(day.id==='lyle_ub'){badge='UPPER B';name=lang==='it'?'Upper B — Ipertrofia':'Upper B — Hypertrophy';
