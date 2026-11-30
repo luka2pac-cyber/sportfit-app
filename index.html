@@ -2710,11 +2710,9 @@ html,body{height:100%}
 
     <div class="ai-block">
       <div class="ai-block-title green">💡 <span data-t="uo_my_title">Come si fa il Myo-Rep</span></div>
-      <div class="ai-bullet"><span data-t="uo_my1">Serie di attivazione: 15-12 ripetizioni, fermandoti 1-2 ripetizioni prima del cedimento</span></div>
-      <div class="ai-bullet"><span data-t="uo_my2">Riposa solo 5-10 secondi</span></div>
-      <div class="ai-bullet"><span data-t="uo_my3">Mini-serie: 5-3 ripetizioni con lo stesso peso</span></div>
-      <div class="ai-bullet"><span data-t="uo_my4">Ripeti riposo + mini-serie fino a 5 mini-serie, oppure finché non riesci più a fare 3 ripetizioni</span></div>
-      <div class="ai-bullet"><span data-t="uo_my5">Se fai 5 mini-serie da 5 ripetizioni, aumenta il peso alla sessione successiva</span></div>
+      <div class="ai-bullet"><span data-t="uo_my1">Serie di attivazione: 15-12 ripetizioni (1-2 RIR)</span></div>
+      <div class="ai-bullet"><span data-t="uo_my2">Poi 5 mini-serie da 5-3 ripetizioni con lo stesso peso</span></div>
+      <div class="ai-bullet"><span data-t="uo_my3">Riposo 5-10 secondi dopo la serie di attivazione e tra le mini-serie</span></div>
     </div>
 
     <div class="ai-block">
@@ -4426,7 +4424,7 @@ const T = {
     uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate',
     uomo_inter_1_label:'Lyle McDonald Upper-Lower-Full Body — Variante 1 (@1RIR)', uomo_inter_1_pills:[['3×','/ sett.'],['Upper/Lower/Full Body',''],['@1RIR','']], level_lyle_gbr:'INTERMEDIO', level_uomo_inter_1:'INTERMEDIO',
     uomo_inter_2_label:'Lyle McDonald Upper-Lower-Full Body — Variante 2 (Myo-Rep)', uomo_inter_2_pills:[['3×','/ sett.'],['Upper/Lower/Full Body',''],['Myo-Rep','']], level_uomo_inter_2:'INTERMEDIO',
-    uo_my_title:'Come si fa il Myo-Rep', uo_my1:'Serie di attivazione: 15-12 ripetizioni, fermandoti 1-2 ripetizioni prima del cedimento', uo_my2:'Riposa solo 5-10 secondi', uo_my3:'Mini-serie: 5-3 ripetizioni con lo stesso peso', uo_my4:'Ripeti riposo + mini-serie fino a 5 mini-serie, oppure finché non riesci più a fare 3 ripetizioni', uo_my5:'Se fai 5 mini-serie da 5 ripetizioni, aumenta il peso alla sessione successiva',
+    uo_my_title:'Come si fa il Myo-Rep', uo_my1:'Serie di attivazione: 15-12 ripetizioni (1-2 RIR)', uo_my2:'Poi 5 mini-serie da 5-3 ripetizioni con lo stesso peso', uo_my3:'Riposo 5-10 secondi dopo la serie di attivazione e tra le mini-serie',
     uo_var_title:'Due Varianti', uo_var1:'Variante 1 — Full Body con 1 serie @1RIR per esercizio', uo_var2:'Variante 2 — Full Body con 1 serie Myo-Rep per esercizio', uo_var_same:'Upper e Lower sono identici nelle due varianti', uo_rir:'RIR = ripetizioni in riserva: 1RIR significa fermarsi 1 ripetizione prima del cedimento',
     uo_sched_title:'Schema Settimanale — scegli uno', uo_rule:'Tra il Full Body e un giorno Upper/Lower ci sono sempre almeno 2 giorni di pausa. La domenica è sempre libera.',
     uo_opt_a:'Opzione A', uo_opt_b:'Opzione B', uo_opt_c:'Opzione C', uo_opt_d:'Opzione D',
@@ -6206,7 +6204,7 @@ en:{
     uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate',
     uomo_inter_1_label:'Lyle McDonald Upper-Lower-Full Body — Variant 1 (@1RIR)', uomo_inter_1_pills:[['3×','/ week'],['Upper/Lower/Full Body',''],['@1RIR','']], level_lyle_gbr:'INTERMEDIATE', level_uomo_inter_1:'INTERMEDIATE',
     uomo_inter_2_label:'Lyle McDonald Upper-Lower-Full Body — Variant 2 (Myo-Rep)', uomo_inter_2_pills:[['3×','/ week'],['Upper/Lower/Full Body',''],['Myo-Rep','']], level_uomo_inter_2:'INTERMEDIATE',
-    uo_my_title:'How to do Myo-Reps', uo_my1:'Activation set: 15-12 reps, stopping 1-2 reps short of failure', uo_my2:'Rest only 5-10 seconds', uo_my3:'Mini-set: 5-3 reps with the same weight', uo_my4:'Repeat rest + mini-set up to 5 mini-sets, or until you can no longer do 3 reps', uo_my5:'If you hit 5 mini-sets of 5 reps, increase the weight next session',
+    uo_my_title:'How to do Myo-Reps', uo_my1:'Activation set: 15-12 reps (1-2 RIR)', uo_my2:'Then 5 mini-sets of 5-3 reps with the same weight', uo_my3:'Rest 5-10 seconds after the activation set and between mini-sets',
     uo_var_title:'Two Variants', uo_var1:'Variant 1 — Full Body with 1 set @1RIR per exercise', uo_var2:'Variant 2 — Full Body with 1 Myo-Rep set per exercise', uo_var_same:'Upper and Lower are identical in both variants', uo_rir:'RIR = reps in reserve: 1RIR means stopping 1 rep short of failure',
     uo_sched_title:'Weekly Schedule — pick one', uo_rule:'There are always at least 2 rest days between the Full Body day and an Upper/Lower day. Sunday is always off.',
     uo_opt_a:'Option A', uo_opt_b:'Option B', uo_opt_c:'Option C', uo_opt_d:'Option D',
@@ -8410,8 +8408,8 @@ const WORKOUTS_BASE = {
         {id:'uomo_lo',color:'var(--green)',exercises:UOMO_LOWER},
         {id:'uomo_fb',color:'var(--red)',exercises:UOMO_FB1}]},
     uomo_inter_2:{gender:'uomo',
-        note_it:'<b>Myo-Rep (Full Body):</b> serie di attivazione 15-12 ripetizioni (1-2 ripetizioni prima del cedimento), riposo 5-10 secondi, poi mini-serie da 5-3 ripetizioni con lo stesso peso. Ripeti fino a 5 mini-serie o finché non riesci più a fare 3 ripetizioni.',
-        note_en:'<b>Myo-Rep (Full Body):</b> activation set of 15-12 reps (1-2 reps short of failure), rest 5-10 seconds, then mini-sets of 5-3 reps with the same weight. Repeat up to 5 mini-sets or until you can no longer do 3 reps.',
+        note_it:'<b>Myo-Rep:</b> serie di attivazione 15-12 ripetizioni (1-2 RIR), poi 5 mini-serie da 5-3 ripetizioni con lo stesso peso. Riposo 5-10 secondi tra le serie.',
+        note_en:'<b>Myo-Rep:</b> activation set of 15-12 reps (1-2 RIR), then 5 mini-sets of 5-3 reps with the same weight. Rest 5-10 seconds between sets.',
         days:[
         {id:'uomo_up',color:'var(--blue)',exercises:UOMO_UPPER},
         {id:'uomo_lo',color:'var(--green)',exercises:UOMO_LOWER},
