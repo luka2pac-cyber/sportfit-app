@@ -2749,6 +2749,66 @@ html,body{height:100%}
     </div>
   </div>
 
+  <!-- LYLE ULF DONNA INFO VIEW -->
+  <div id="donna-avz-info-view" class="view">
+    <div class="view-hdr">
+      <button onclick="goBack('donne-avanzato-menu')" class="back-btn">← <span data-t="level_advanced">Avanzato</span></button>
+    </div>
+    <div class="view-scroll">
+    <div class="view-title" style="font-size:1.7rem">📊 <span data-t="uo_title">Lyle McDonald Upper-Lower-Full Body</span></div>
+    <div style="text-align:center;margin-bottom:12px;font-size:.8rem;color:rgba(255,255,255,.55)"><span data-t="dn_subtitle">Donna · Avanzato</span></div>
+    <button class="ai-send-btn" style="margin-bottom:14px;background:linear-gradient(135deg,#b0004f,rgba(255,107,157,.95))" onclick="openWorkout('donna_avz_1','donna-avz-info-view')"><span data-t="uo_start1">💪 Vai alla Variante 1 (@1RIR)</span></button>
+    <button class="ai-send-btn" style="margin-bottom:14px;background:linear-gradient(135deg,#b0004f,rgba(255,107,157,.95))" onclick="openWorkout('donna_avz_2','donna-avz-info-view')"><span data-t="uo_start2">💪 Vai alla Variante 2 (Myo-Rep)</span></button>
+
+    <div class="ai-block">
+      <div class="ai-block-title gold">📌 <span data-t="uo_var_title">Due Varianti</span></div>
+      <div class="ai-bullet"><span data-t="uo_var1">Variante 1 — Full Body con 1 serie @1RIR per esercizio</span></div>
+      <div class="ai-bullet"><span data-t="uo_var2">Variante 2 — Full Body con 1 serie Myo-Rep per esercizio</span></div>
+      <div class="ai-bullet"><span data-t="uo_var_same">Upper e Lower sono identici nelle due varianti</span></div>
+      <div class="ai-bullet"><span data-t="uo_rir">RIR = ripetizioni in riserva: 1RIR significa fermarsi 1 ripetizione prima del cedimento</span></div>
+    </div>
+
+    <div class="ai-block">
+      <div class="ai-block-title green">💡 <span data-t="uo_my_title">Come si fa il Myo-Rep</span></div>
+      <div class="ai-bullet"><span data-t="uo_my1">Serie di attivazione: 15-12 ripetizioni (1-2 RIR)</span></div>
+      <div class="ai-bullet"><span data-t="uo_my2">Poi 5 mini-serie da 5-3 ripetizioni con lo stesso peso</span></div>
+      <div class="ai-bullet"><span data-t="uo_my3">Riposo 5-10 secondi dopo la serie di attivazione e tra le mini-serie</span></div>
+      <div class="ai-bullet"><span data-t="uo_my4">Progressione: se fai tutte e 5 le mini-serie da 5 ripetizioni, aumenta il peso alla sessione successiva</span></div>
+    </div>
+
+    <div class="ai-block">
+      <div class="ai-block-title blue">🗓 <span data-t="uo_sched_title">Schema Settimanale — scegli uno</span></div>
+      <div class="ai-bullet"><span data-t="uo_rule">Tra il Full Body e un giorno Upper/Lower ci sono sempre almeno 2 giorni di pausa. La domenica è sempre libera.</span></div>
+    </div>
+
+    <div class="ai-block">
+      <div class="ai-block-title red">🗓 <span data-t="uo_opt_a">Opzione A</span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_mon">Lunedì</span></span><span class="ai-stat-val"><span data-t="uo_w_full">Full Body</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_thu">Giovedì</span></span><span class="ai-stat-val"><span data-t="uo_w_up">Upper</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_fri">Venerdì</span></span><span class="ai-stat-val"><span data-t="uo_w_lo">Lower</span></span></div>
+    </div>
+    <div class="ai-block">
+      <div class="ai-block-title red">🗓 <span data-t="uo_opt_b">Opzione B</span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_mon">Lunedì</span></span><span class="ai-stat-val"><span data-t="uo_w_up">Upper</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_tue">Martedì</span></span><span class="ai-stat-val"><span data-t="uo_w_lo">Lower</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_fri">Venerdì</span></span><span class="ai-stat-val"><span data-t="uo_w_full">Full Body</span></span></div>
+    </div>
+    <div class="ai-block">
+      <div class="ai-block-title red">🗓 <span data-t="uo_opt_c">Opzione C</span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_tue">Martedì</span></span><span class="ai-stat-val"><span data-t="uo_w_full">Full Body</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_fri">Venerdì</span></span><span class="ai-stat-val"><span data-t="uo_w_up">Upper</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_sat">Sabato</span></span><span class="ai-stat-val"><span data-t="uo_w_lo">Lower</span></span></div>
+    </div>
+    <div class="ai-block">
+      <div class="ai-block-title red">🗓 <span data-t="uo_opt_d">Opzione D</span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_tue">Martedì</span></span><span class="ai-stat-val"><span data-t="uo_w_up">Upper</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_wed">Mercoledì</span></span><span class="ai-stat-val"><span data-t="uo_w_lo">Lower</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_sat">Sabato</span></span><span class="ai-stat-val"><span data-t="uo_w_full">Full Body</span></span></div>
+    </div>
+
+    </div>
+  </div>
+
   <!-- ATTIVI VIEW -->
   <div id="attivi-view" class="view">
     <button onclick="goBack('home-view')" class="back-btn">← <span data-t="back_home">Home</span></button>
@@ -3244,7 +3304,7 @@ html,body{height:100%}
     <div class="prog-item" style="border:1.5px solid rgba(10,132,255,.35);background:rgba(10,132,255,.07)">
       <button class="prog-item-btn" onclick="showView('tls-info-view')">
         <div class="prog-item-name">💪 Thinner Leaner Stronger — <span style="font-size:.8rem;opacity:.7">Michael Matthews</span></div>
-        <div class="prog-item-sub">3 · 4 · 5 giorni / sett. · 8-10 reps · Forza &amp; Definizione</div>
+        <div class="prog-item-sub"><span data-t="tls_menu_sub">3 · 4 · 5 giorni / sett. · 8-10 reps · Forza &amp; Definizione</span></div>
       </button>
       <span class="prog-arr">›</span>
     </div>
@@ -3252,6 +3312,13 @@ html,body{height:100%}
       <button class="prog-item-btn" onclick="showView('pp-luka-d-info-view')">
         <div class="prog-item-name">🔀 Push/Pull 2-3x <span style="font-size:.7rem;opacity:.6">by Luka</span></div>
         <div class="prog-item-sub"><span data-t="ppluka_d_sub">Push · Pull · 2-3× / sett. · Corpo Completo</span></div>
+      </button>
+      <span class="prog-arr">›</span>
+    </div>
+    <div class="prog-item" style="border:1.5px solid rgba(255,214,10,.3);background:rgba(255,214,10,.05)">
+      <button class="prog-item-btn" onclick="showView('donna-avz-info-view')">
+        <div class="prog-item-name">📊 <span data-t="uo_btn">Lyle McDonald Upper-Lower-Full Body</span><span class="badge-tc">⏱ <span data-t="uo_badge">Time Efficient</span></span></div>
+        <div class="prog-item-sub"><span data-t="uo_sub">Upper / Lower / Full Body — 3 giorni, 2 varianti</span></div>
       </button>
       <span class="prog-arr">›</span>
     </div>
@@ -4422,7 +4489,7 @@ const T = {
     lyle_gbr_pills:[['3-4×','/ sett.'],['Upper/Lower',''],['6-8 sett.','']],
     lyle_btn:'Lyle McDonald GBR', lyle_sub:'Generic Bulking Routine — Upper/Lower 3-4 giorni',
     uo_btn:'Lyle McDonald Upper-Lower-Full Body', uo_sub:'Upper / Lower / Full Body — 3 giorni, 2 varianti',
-    uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate',
+    uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate', dn_subtitle:'Donna · Avanzato', tls_menu_sub:'3 · 4 · 5 giorni / sett. · 8-10 reps · Forza & Definizione', level_donna_avz_1:'AVANZATO', level_donna_avz_2:'AVANZATO',
     uomo_inter_1_label:'Lyle McDonald Upper-Lower-Full Body — Variante 1 (@1RIR)', uomo_inter_1_pills:[['3×','/ sett.'],['Upper/Lower/Full Body',''],['@1RIR','']], level_lyle_gbr:'INTERMEDIO', level_uomo_inter_1:'INTERMEDIO',
     uomo_inter_2_label:'Lyle McDonald Upper-Lower-Full Body — Variante 2 (Myo-Rep)', uomo_inter_2_pills:[['3×','/ sett.'],['Upper/Lower/Full Body',''],['Myo-Rep','']], level_uomo_inter_2:'INTERMEDIO',
     uo_my_title:'Come si fa il Myo-Rep', uo_my1:'Serie di attivazione: 15-12 ripetizioni (1-2 RIR)', uo_my2:'Poi 5 mini-serie da 5-3 ripetizioni con lo stesso peso', uo_my3:'Riposo 5-10 secondi dopo la serie di attivazione e tra le mini-serie', uo_my4:'Progressione: se fai tutte e 5 le mini-serie da 5 ripetizioni, aumenta il peso alla sessione successiva',
@@ -6203,7 +6270,7 @@ en:{
     lyle_gbr_pills:[['3-4×','/ week'],['Upper/Lower',''],['6-8 wks.','']],
     lyle_btn:'Lyle McDonald GBR', lyle_sub:'Generic Bulking Routine — Upper/Lower 3-4 days',
     uo_btn:'Lyle McDonald Upper-Lower-Full Body', uo_sub:'Upper / Lower / Full Body — 3 days, 2 variants',
-    uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate',
+    uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate', dn_subtitle:'Women · Advanced', tls_menu_sub:'3 · 4 · 5 days / week · 8-10 reps · Strength & Definition', level_donna_avz_1:'ADVANCED', level_donna_avz_2:'ADVANCED',
     uomo_inter_1_label:'Lyle McDonald Upper-Lower-Full Body — Variant 1 (@1RIR)', uomo_inter_1_pills:[['3×','/ week'],['Upper/Lower/Full Body',''],['@1RIR','']], level_lyle_gbr:'INTERMEDIATE', level_uomo_inter_1:'INTERMEDIATE',
     uomo_inter_2_label:'Lyle McDonald Upper-Lower-Full Body — Variant 2 (Myo-Rep)', uomo_inter_2_pills:[['3×','/ week'],['Upper/Lower/Full Body',''],['Myo-Rep','']], level_uomo_inter_2:'INTERMEDIATE',
     uo_my_title:'How to do Myo-Reps', uo_my1:'Activation set: 15-12 reps (1-2 RIR)', uo_my2:'Then 5 mini-sets of 5-3 reps with the same weight', uo_my3:'Rest 5-10 seconds after the activation set and between mini-sets', uo_my4:'Progression: if you complete all 5 mini-sets of 5 reps, increase the weight next session',
@@ -7437,6 +7504,12 @@ const UOMO_FB2=[
     {img:'abs',it:'D1 Addominali: Crunch alla Macchina',en:'D1 Abs: Machine Crunch',s:1,r:'15-12 Myo-Rep',ss:'D',ssPos:1},
     {img:'hyperextension',it:'D2 Lombari: Iperestensioni alla Macchina',en:'D2 Low Back: Back Extension Machine',s:1,r:'15-12 Myo-Rep',ss:'D',ssPos:2}
 ];
+const _DN_REQ=e=>(e.img==='hip_thrust'||/Abdutt/.test(e.it))?{...e,it:e.it.replace(' (facoltativo)',''),en:e.en.replace(' (optional)','')}:e;
+const DONNA_UPPER=[{img:'shoulder_press',it:'Shoulder Press con Manubri / Military Press / Shoulder Press alla Macchina',en:'Dumbbell Shoulder Press / Military Press / Machine Shoulder Press',s:2,r:'10-8 @1RIR'}].concat(UOMO_UPPER.slice(1));
+const DONNA_LOWER=UOMO_LOWER.map(_DN_REQ);
+const _DN_A1=(e,n)=>(e.ss==='A'&&e.ssPos===1)?{...e,...n}:e;
+const DONNA_FB1=UOMO_FB1.map(_DN_REQ).map(e=>_DN_A1(e,{img:'shoulder_press',it:'A1 Spalle: Shoulder Press con Manubri / Military Press / Shoulder Press alla Macchina',en:'A1 Shoulders: Dumbbell Shoulder Press / Military Press / Machine Shoulder Press'}));
+const DONNA_FB2=UOMO_FB2.map(_DN_REQ).map(e=>_DN_A1(e,{img:'shoulder_press',it:'A1 Spalle: Shoulder Press alla Macchina',en:'A1 Shoulders: Machine Shoulder Press'}));
 const WORKOUTS_BASE = {
     // ── LPP ──────────────────────────────────────────────────────────────
     lpp:{gender:'uomo',
@@ -8414,6 +8487,17 @@ const WORKOUTS_BASE = {
                 {it:'Esercizio Bicipiti',en:'Biceps Exercise',s:'3-4',r:'15-10',rest:'2 min'},
                 {it:'Esercizio Tricipiti',en:'Triceps Exercise',s:'3-4',r:'15-10',rest:'2 min'}]}]},
 
+    donna_avz_1:{gender:'donna',days:[
+        {id:'uomo_up',color:'var(--blue)',exercises:DONNA_UPPER},
+        {id:'uomo_lo',color:'var(--green)',exercises:DONNA_LOWER},
+        {id:'uomo_fb',color:'var(--red)',exercises:DONNA_FB1}]},
+    donna_avz_2:{gender:'donna',
+        note_it:'<b>Myo-Rep:</b> serie di attivazione 15-12 ripetizioni (1-2 RIR), poi 5 mini-serie da 5-3 ripetizioni con lo stesso peso. Riposo 5-10 secondi tra le serie. Progressione: se fai tutte e 5 le mini-serie da 5 ripetizioni, aumenta il peso alla sessione successiva.',
+        note_en:'<b>Myo-Rep:</b> activation set of 15-12 reps (1-2 RIR), then 5 mini-sets of 5-3 reps with the same weight. Rest 5-10 seconds between sets. Progression: if you complete all 5 mini-sets of 5 reps, increase the weight next session.',
+        days:[
+        {id:'uomo_up',color:'var(--blue)',exercises:DONNA_UPPER},
+        {id:'uomo_lo',color:'var(--green)',exercises:DONNA_LOWER},
+        {id:'uomo_fb',color:'var(--red)',exercises:DONNA_FB2}]},
     uomo_inter_1:{gender:'uomo',days:[
         {id:'uomo_up',color:'var(--blue)',exercises:UOMO_UPPER},
         {id:'uomo_lo',color:'var(--green)',exercises:UOMO_LOWER},
@@ -9592,13 +9676,13 @@ function getWorkoutLocalized(wId){
     if(!base) return null;
     const labelMap = {
   torso_limbs: 'tl_label',
-  gpl_u:'gpl_u_label',lpp:'w_lpp_label','lyle_gbr':'lyle_gbr_label',uomo_inter_1:'uomo_inter_1_label',uomo_inter_2:'uomo_inter_2_label',abc_3day_u:'abc_3day_u_label',ul_2day_u:'ul_2day_u_label',pp23_inter_u:'pp23_inter_u_label',classic_4day_u:'classic_4day_u_label',ini_u:'w_iniu_label',ini_d:'w_inid_label',fb_ab_u:'fb_ab_u_label',ab_d:'ab_d_label',ul_d:'ul_d_label',quick_u:'quick_u_label',quick_u_basic:'quick_u_basic_label',quick_d:'quick_d_label',quick_d_basic:'quick_d_basic_label',dc_3day:'dc_3day_label',dc_4day:'dc_4day_label',mentzer_3day:'mentzer_label',mentzer_cons:'mentzer_label',dorian_bg:'dorian_bg_label','arthur-hit':'arthur_hit_label',ken_hit:'ken_hit_label',ken_bm:'ken_bm_label',ken_pp:'ken_pp_label',phat:'phat_label',phul:'phul_label',bret:'bret_label',ashley:'ashley_label',abc_u:'abc_u_label',ul_u_base:'ul_u_base_label',classic_4u:'classic_4u_label',ul_pb_u:'ul_pb_u_label',pb_fabio:'pb_fabio_label',pbhd_luka:'pbhd_luka_label',pp_d:'pp_d_label',lpp4_u:'lpp4_u_label',ws4sb_u:'ws4sb_u_label',madcow_u:'madcow_u_label',lpp30_u:'lpp30_u_label',meadows_ppl:'meadows_ppl_label',adv_lpp6_u:'adv_lpp6_u_label',lpp6_adv_luka:'lpp6_adv_luka_label',pp23_luka_u:'pp23_luka_u_label',poliquin_arms:'poliquin_arms_label',layne_arms:'layne_arms_label',meadows_arms:'meadows_arms_label',meadows_shoulders:'meadows_sh_label',dante_shoulders:'dante_sh_label',meadows_chest:'meadows_chest_label',carter_bb:'carter_bb_label',gironda_4day:'gironda_4day_label',gironda_fb:'gironda_fb_label',ss_u:'ss_u_label',candito_6wk:'candito_6wk_label',wendler_531:'wendler_531_label',texas_method:'texas_method_label',smolov_jr:'smolov_jr_label',hst_u:'hst_u_label',tls_d:'tls_d_label',tls_3d:'tls_3d_label',tls_4d:'tls_4d_label',lpp6_u:'lpp6_u_label',pp_luka_d:'pp_luka_d_label'};
+  gpl_u:'gpl_u_label',lpp:'w_lpp_label','lyle_gbr':'lyle_gbr_label',uomo_inter_1:'uomo_inter_1_label',uomo_inter_2:'uomo_inter_2_label',donna_avz_1:'uomo_inter_1_label',donna_avz_2:'uomo_inter_2_label',abc_3day_u:'abc_3day_u_label',ul_2day_u:'ul_2day_u_label',pp23_inter_u:'pp23_inter_u_label',classic_4day_u:'classic_4day_u_label',ini_u:'w_iniu_label',ini_d:'w_inid_label',fb_ab_u:'fb_ab_u_label',ab_d:'ab_d_label',ul_d:'ul_d_label',quick_u:'quick_u_label',quick_u_basic:'quick_u_basic_label',quick_d:'quick_d_label',quick_d_basic:'quick_d_basic_label',dc_3day:'dc_3day_label',dc_4day:'dc_4day_label',mentzer_3day:'mentzer_label',mentzer_cons:'mentzer_label',dorian_bg:'dorian_bg_label','arthur-hit':'arthur_hit_label',ken_hit:'ken_hit_label',ken_bm:'ken_bm_label',ken_pp:'ken_pp_label',phat:'phat_label',phul:'phul_label',bret:'bret_label',ashley:'ashley_label',abc_u:'abc_u_label',ul_u_base:'ul_u_base_label',classic_4u:'classic_4u_label',ul_pb_u:'ul_pb_u_label',pb_fabio:'pb_fabio_label',pbhd_luka:'pbhd_luka_label',pp_d:'pp_d_label',lpp4_u:'lpp4_u_label',ws4sb_u:'ws4sb_u_label',madcow_u:'madcow_u_label',lpp30_u:'lpp30_u_label',meadows_ppl:'meadows_ppl_label',adv_lpp6_u:'adv_lpp6_u_label',lpp6_adv_luka:'lpp6_adv_luka_label',pp23_luka_u:'pp23_luka_u_label',poliquin_arms:'poliquin_arms_label',layne_arms:'layne_arms_label',meadows_arms:'meadows_arms_label',meadows_shoulders:'meadows_sh_label',dante_shoulders:'dante_sh_label',meadows_chest:'meadows_chest_label',carter_bb:'carter_bb_label',gironda_4day:'gironda_4day_label',gironda_fb:'gironda_fb_label',ss_u:'ss_u_label',candito_6wk:'candito_6wk_label',wendler_531:'wendler_531_label',texas_method:'texas_method_label',smolov_jr:'smolov_jr_label',hst_u:'hst_u_label',tls_d:'tls_d_label',tls_3d:'tls_3d_label',tls_4d:'tls_4d_label',lpp6_u:'lpp6_u_label',pp_luka_d:'pp_luka_d_label'};
     const pillsMap = {
   torso_limbs: {
     it:[['4 Giorni',''],['Torso/Arti',''],['Intermedio','']],
     en:[['4 Days',''],['Torso/Limbs',''],['Intermediate','']]
   },
-  gpl_u:'gpl_u_pills',lpp:'w_lpp_pills','lyle_gbr':'lyle_gbr_pills',uomo_inter_1:'uomo_inter_1_pills',uomo_inter_2:'uomo_inter_2_pills',abc_3day_u:'abc_3day_u_pills',ul_2day_u:'ul_2day_u_pills',pp23_inter_u:'pp23_inter_u_pills',classic_4day_u:'classic_4day_u_pills',ini_u:'w_ini_pills',ini_d:'w_ini_pills',fb_ab_u:'fb_ab_u_pills',ab_d:'ab_d_pills',ul_d:'ul_d_pills',quick_u:'quick_u_pills',quick_u_basic:'quick_u_basic_pills',quick_d:'quick_d_pills',quick_d_basic:'quick_d_basic_pills',dc_3day:'dc_3day_pills',dc_4day:'dc_4day_pills',mentzer_3day:'mentzer_pills',mentzer_cons:'mentzer_pills',dorian_bg:'dorian_bg_pills','arthur-hit':'arthur_hit_pills',ken_hit:'ken_hit_pills',ken_bm:'ken_bm_pills',ken_pp:'ken_pp_pills',phat:'phat_pills',phul:'phul_pills',bret:'bret_pills',ashley:'ashley_pills',abc_u:'abc_u_pills',ul_u_base:'ul_u_base_pills',classic_4u:'classic_4u_pills',ul_pb_u:'ul_pb_u_pills',pb_fabio:'pb_fabio_pills','pbhd-luka':'pbhd_luka_pills','pbhd_luka':'pbhd_luka_pills',pp_d:'pp_d_pills',lpp4_u:'lpp4_u_pills',ws4sb_u:'ws4sb_u_pills',madcow_u:'madcow_u_pills',lpp30_u:'lpp30_u_pills',meadows_ppl:'meadows_ppl_pills',carter_bb:'carter_bb_pills',gironda_4day:'gironda_4day_pills',gironda_fb:'gironda_fb_pills',ss_u:'ss_u_pills',candito_6wk:'candito_6wk_pills',wendler_531:'wendler_531_pills',texas_method:'texas_method_pills',smolov_jr:'smolov_jr_pills',hst_u:'hst_u_pills',tls_d:'tls_d_pills',tls_3d:'tls_3d_pills',tls_4d:'tls_4d_pills',lpp6_u:'lpp6_u_pills'};
+  gpl_u:'gpl_u_pills',lpp:'w_lpp_pills','lyle_gbr':'lyle_gbr_pills',uomo_inter_1:'uomo_inter_1_pills',uomo_inter_2:'uomo_inter_2_pills',donna_avz_1:'uomo_inter_1_pills',donna_avz_2:'uomo_inter_2_pills',abc_3day_u:'abc_3day_u_pills',ul_2day_u:'ul_2day_u_pills',pp23_inter_u:'pp23_inter_u_pills',classic_4day_u:'classic_4day_u_pills',ini_u:'w_ini_pills',ini_d:'w_ini_pills',fb_ab_u:'fb_ab_u_pills',ab_d:'ab_d_pills',ul_d:'ul_d_pills',quick_u:'quick_u_pills',quick_u_basic:'quick_u_basic_pills',quick_d:'quick_d_pills',quick_d_basic:'quick_d_basic_pills',dc_3day:'dc_3day_pills',dc_4day:'dc_4day_pills',mentzer_3day:'mentzer_pills',mentzer_cons:'mentzer_pills',dorian_bg:'dorian_bg_pills','arthur-hit':'arthur_hit_pills',ken_hit:'ken_hit_pills',ken_bm:'ken_bm_pills',ken_pp:'ken_pp_pills',phat:'phat_pills',phul:'phul_pills',bret:'bret_pills',ashley:'ashley_pills',abc_u:'abc_u_pills',ul_u_base:'ul_u_base_pills',classic_4u:'classic_4u_pills',ul_pb_u:'ul_pb_u_pills',pb_fabio:'pb_fabio_pills','pbhd-luka':'pbhd_luka_pills','pbhd_luka':'pbhd_luka_pills',pp_d:'pp_d_pills',lpp4_u:'lpp4_u_pills',ws4sb_u:'ws4sb_u_pills',madcow_u:'madcow_u_pills',lpp30_u:'lpp30_u_pills',meadows_ppl:'meadows_ppl_pills',carter_bb:'carter_bb_pills',gironda_4day:'gironda_4day_pills',gironda_fb:'gironda_fb_pills',ss_u:'ss_u_pills',candito_6wk:'candito_6wk_pills',wendler_531:'wendler_531_pills',texas_method:'texas_method_pills',smolov_jr:'smolov_jr_pills',hst_u:'hst_u_pills',tls_d:'tls_d_pills',tls_3d:'tls_3d_pills',tls_4d:'tls_4d_pills',lpp6_u:'lpp6_u_pills'};
     const days = base.days.map(day=>{
         let badge, name;
         // DC 3-day: a=Upper A1, b=Lower B1, g1=Upper A2, g2=Lower B2, g3=Upper A3, full=Lower B3
@@ -11796,7 +11880,7 @@ function buildPR(){
   if(!el)return;
   const isIt=(typeof lang!=='undefined')?lang==='it':true;
   const byProgram={};
-  const allIds=Object.keys(WID_MAP).concat(['lpp','ini-u','ini-d','fb-ab-u','ul-2day-u','abc-3day-u','classic-4day-u','ul-u-base','abc-u','classic-4u','lyle-gbr','uomo_inter_1','uomo_inter_2','dc-3day','dc-4day','mentzer-3day','mentzer-cons','dorian-bg','arthur-hit','ken-hit','ken-bm','phat','phul','bret','ashley','ul-pb-u','lpp4-u','ws4sb-u','madcow-u','lpp30-u','lpp6-u','ken-pp','pp-luka-d','ss-u','wendler-531','texas-method','smolov-jr','hst-u','gironda-4day','gironda-fb','tls-d','tls-3d','tls-4d']);
+  const allIds=Object.keys(WID_MAP).concat(['lpp','ini-u','ini-d','fb-ab-u','ul-2day-u','abc-3day-u','classic-4day-u','ul-u-base','abc-u','classic-4u','lyle-gbr','uomo_inter_1','uomo_inter_2','donna_avz_1','donna_avz_2','dc-3day','dc-4day','mentzer-3day','mentzer-cons','dorian-bg','arthur-hit','ken-hit','ken-bm','phat','phul','bret','ashley','ul-pb-u','lpp4-u','ws4sb-u','madcow-u','lpp30-u','lpp6-u','ken-pp','pp-luka-d','ss-u','wendler-531','texas-method','smolov-jr','hst-u','gironda-4day','gironda-fb','tls-d','tls-3d','tls-4d']);
   allIds.forEach(wId=>{
     const w=getWorkoutLocalized(wId);if(!w)return;
     w.days.forEach(day=>{
