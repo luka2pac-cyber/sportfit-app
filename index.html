@@ -830,10 +830,11 @@ html,body{height:100%}
     <div class="prog-item"><button class="prog-item-btn" onclick="openWorkout('lpp','uomini-inter-menu')"><div class="prog-item-name">🔵 Legs Push Pull<span class="badge-mp">🔥 Most Popular</span></div><div class="prog-item-sub" data-t="lpp_sub">3 giorni · 3–6x / settimana</div></button><span class="prog-arr">›</span></div>
     <div class="prog-item"><button class="prog-item-btn" onclick="openWorkout('abc_3day_u','uomini-inter-menu')"><div class="prog-item-name">🔴 <span data-t="abc_3day_u_label">Full Body A/B/C</span></div><div class="prog-item-sub" data-t="abc_3day_sub">3 giorni · A/B/C · 16 sett.</div></button><span class="prog-arr">›</span></div>
     <div class="prog-item"><button class="prog-item-btn" onclick="openWorkout('classic_4day_u','uomini-inter-menu')"><div class="prog-item-name">🟢 <span data-t="classic_4day_u_label">Classic Split 4 Giorni</span></div><div class="prog-item-sub" data-t="classic_4day_sub">4 giorni · Split · 16 sett.</div></button><span class="prog-arr">›</span></div>
+    <div style="font-size:.62rem;font-weight:800;color:rgba(255,214,10,.7);letter-spacing:2px;text-transform:uppercase;margin:12px 2px 8px">📊 Lyle McDonald</div>
     <div class="prog-item" style="border:1.5px solid rgba(255,214,10,.3);background:rgba(255,214,10,.05)">
       <button class="prog-item-btn" onclick="showView('lyle-info-view')">
         <div class="prog-item-name">📊 <span data-t="lyle_btn">Lyle McDonald GBR</span><span class="badge-tc">🏆 Top Choice</span></div>
-        <div class="prog-item-sub"><span data-t="lyle_sub">Generic Bulking Routine — Upper/Lower 4 giorni</span></div>
+        <div class="prog-item-sub"><span data-t="lyle_sub">Generic Bulking Routine — Upper/Lower 3-4 giorni</span></div>
       </button>
       <span class="prog-arr">›</span>
     </div>
@@ -2661,11 +2662,18 @@ html,body{height:100%}
     </div>
 
     <div class="ai-block">
+      <div class="ai-block-title red">🗓 <span data-t="lyle_sched3_title">Schema 3 Giorni — a Rotazione</span></div>
+      <div class="ai-bullet"><span data-t="lyle_s3_a">Lunedì, Mercoledì e Venerdì: allena a rotazione Upper A → Lower A → Upper B → Lower B</span></div>
+      <div class="ai-bullet"><span data-t="lyle_s3_b">La sequenza continua anche la settimana dopo (la settimana 2 inizia da Upper B)</span></div>
+      <div class="ai-bullet"><span data-t="lyle_s3_c">Sabato e domenica liberi</span></div>
+    </div>
+
+    <div class="ai-block">
       <div class="ai-block-title blue">⏱ <span data-t="lyle_rest_title">Recupero tra i Set</span></div>
       <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="lyle_compound">Esercizi base</span></span><span class="ai-stat-val">3-5 min</span></div>
       <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="lyle_isolation">Esercizi isolamento</span></span><span class="ai-stat-val">1-2 min</span></div>
       <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="lyle_duration">Durata sessione</span></span><span class="ai-stat-val">~60-75 min</span></div>
-      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="lyle_freq">Frequenza</span></span><span class="ai-stat-val">4x / <span data-t="per_week">settimana</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="lyle_freq">Frequenza</span></span><span class="ai-stat-val">3-4x / <span data-t="per_week">settimana</span></span></div>
     </div>
 
     <div class="ai-block">
@@ -4403,8 +4411,8 @@ const T = {
     tl_phi3:'Rep range misto: forza (6 rip.) nei compound, ipertrofia (10-15 rip.) negli isolamenti.',
     tl_start_btn:'Inizia il Programma',
     lyle_gbr_label:'GBR — Lyle McDonald',
-    lyle_gbr_pills:[['2 Giorni','×2/sett.'],['Upper/Lower',''],['6-8 sett.','']],
-    lyle_btn:'Lyle McDonald GBR', lyle_sub:'Generic Bulking Routine — Upper/Lower 4 giorni',
+    lyle_gbr_pills:[['3-4×','/ sett.'],['Upper/Lower',''],['6-8 sett.','']],
+    lyle_btn:'Lyle McDonald GBR', lyle_sub:'Generic Bulking Routine — Upper/Lower 3-4 giorni',
     uo_btn:'Lyle McDonald Upper-Lower-Full Body', uo_sub:'Upper / Lower / Full Body — 3 giorni, 2 varianti',
     uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate',
     uomo_inter_1_label:'Lyle McDonald Upper-Lower-Full Body — Variante 1 (@1RIR)', uomo_inter_1_pills:[['3×','/ sett.'],['Upper/Lower/Full Body',''],['@1RIR','']], level_uomo_inter_1:'INTERMEDIO',
@@ -4424,7 +4432,7 @@ const T = {
     lyle_phi2:'Doppia stimolazione settimanale per ogni gruppo muscolare — frequenza ottimale per la sintesi proteica',
     lyle_phi3:'Due range di ripetizioni: 6-8 reps (forza) e 10-12 reps (ipertrofia) nella stessa settimana',
     lyle_phi4:'Progressione con sovraccarico progressivo — aggiungi peso quando raggiungi il limite superiore delle reps',
-    lyle_sched_title:'Schema Settimanale',
+    lyle_sched_title:'Schema 4 Giorni', lyle_sched3_title:'Schema 3 Giorni — a Rotazione', lyle_s3_a:'Lunedì, Mercoledì e Venerdì: allena a rotazione Upper A → Lower A → Upper B → Lower B', lyle_s3_b:'La sequenza continua anche la settimana dopo (la settimana 2 inizia da Upper B)', lyle_s3_c:'Sabato e domenica liberi',
     lyle_day_mon:'Lunedì', lyle_day_tue:'Martedì', rest_day:'Mercoledì', rest_label:'Riposo',
     lyle_day_thu:'Giovedì', lyle_day_fri:'Venerdì',
     lyle_rest_title:'Recupero tra i Set',
@@ -6182,8 +6190,8 @@ en:{
     tl_phi3:'Mixed rep range: strength (6 reps) on compounds, hypertrophy (10-15 reps) on isolation.',
     tl_start_btn:'Start the Program',
     lyle_gbr_label:'GBR — Lyle McDonald',
-    lyle_gbr_pills:[['2 Days','×2/week'],['Upper/Lower',''],['6-8 wks.','']],
-    lyle_btn:'Lyle McDonald GBR', lyle_sub:'Generic Bulking Routine — Upper/Lower 4 days',
+    lyle_gbr_pills:[['3-4×','/ week'],['Upper/Lower',''],['6-8 wks.','']],
+    lyle_btn:'Lyle McDonald GBR', lyle_sub:'Generic Bulking Routine — Upper/Lower 3-4 days',
     uo_btn:'Lyle McDonald Upper-Lower-Full Body', uo_sub:'Upper / Lower / Full Body — 3 days, 2 variants',
     uo_title:'Lyle McDonald Upper-Lower-Full Body', uo_subtitle:'UoMo Intermediate',
     uomo_inter_1_label:'Lyle McDonald Upper-Lower-Full Body — Variant 1 (@1RIR)', uomo_inter_1_pills:[['3×','/ week'],['Upper/Lower/Full Body',''],['@1RIR','']], level_uomo_inter_1:'INTERMEDIATE',
@@ -6203,7 +6211,7 @@ en:{
     lyle_phi2:'Twice-weekly stimulation per muscle group — optimal frequency for protein synthesis',
     lyle_phi3:'Two rep ranges: 6-8 reps (strength) and 10-12 reps (hypertrophy) in the same week',
     lyle_phi4:'Progressive overload — add weight when you hit the top of the rep range on all sets',
-    lyle_sched_title:'Weekly Schedule',
+    lyle_sched_title:'4-Day Schedule', lyle_sched3_title:'3-Day Schedule — Rotating', lyle_s3_a:'Monday, Wednesday and Friday: train in rotation Upper A → Lower A → Upper B → Lower B', lyle_s3_b:'The sequence continues into the next week (week 2 starts with Upper B)', lyle_s3_c:'Saturday and Sunday off',
     lyle_day_mon:'Monday', lyle_day_tue:'Tuesday', rest_day:'Wednesday', rest_label:'Rest',
     lyle_day_thu:'Thursday', lyle_day_fri:'Friday',
     lyle_rest_title:'Rest Between Sets',
