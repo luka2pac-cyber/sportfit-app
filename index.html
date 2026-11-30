@@ -5352,7 +5352,7 @@ const T = {
     ken_bm_label:'Dr. Ken Leistner - Brutal Minimalism',
     ken_pp_label:'Dr. Ken Leistner - Push/Pull Split',
     ken_hit_pills:[['2 giorni','/ sett.'],['Full Body',''],['Squat','20 reps']],
-    ken_bm_pills:[['Full Body',''],['1 serie / vaja',''],['Cedimento','']],
+    ken_bm_pills:[['Full Body',''],['1 serie / esercizio',''],['Cedimento','']],
     ken_pp_pills:[['3×','/ sett.'],['Push / Pull','A/B'],['1 serie','cedimento']],
     level_ken_pp:'AVANZATO',
     arthur_btn:'Arthur Jones - Consolidated Routine HIT',
@@ -7403,7 +7403,7 @@ const UOMO_LOWER=[
     {img:'leg_curl',it:'Leg Curl (seduto / sdraiato)',en:'Leg Curl (seated / lying)',s:2,r:'12-10 @1RIR'},
     {img:'hip_thrust',it:'Hip Thrust (facoltativo)',en:'Hip Thrust (optional)',s:2,r:'12-10 @1RIR'},
     {img:'adductor',it:'Macchina Adduttori',en:'Adductor Machine',s:2,r:'15-12 @1RIR'},
-    {it:'Macchina Abduttori',en:'Abductor Machine',s:2,r:'15-12 @1RIR'},
+    {it:'Macchina Abduttori (facoltativo)',en:'Abductor Machine (optional)',s:2,r:'15-12 @1RIR'},
     {img:'calf_raise',it:'Polpacci in Piedi / Polpacci Seduto',en:'Standing Calf Raise / Seated Calf Raise',s:4,r:'15-12 @1RIR',sd:'3-4'},
     {img:'abs',it:'Cable Crunch / Crunch alla Macchina / Sollevamento Gambe',en:'Cable Crunch / Machine Crunch / Leg Raise',s:3,r:'15-12 @1RIR',sd:'2-3'}
 ];
@@ -7413,7 +7413,7 @@ const UOMO_FB1=[
     {img:'leg_extension',it:'Leg Extension',en:'Leg Extension',s:1,r:'12-10 @1RIR'},
     {img:'leg_curl',it:'Leg Curl (seduto / sdraiato)',en:'Leg Curl (seated / lying)',s:1,r:'12-10 @1RIR'},
     {img:'hip_thrust',it:'Hip Thrust (facoltativo)',en:'Hip Thrust (optional)',s:1,r:'12-10 @1RIR'},
-    {img:'incline_press',it:'A1 Petto: Panca Inclinata / Chest Press Inclinato',en:'A1 Chest: Incline Bench Press / Incline Chest Press',s:1,r:'10-8 @1RIR',note_it:'Settimane alterne: settimana dispari Petto Inclinato, settimana pari Spinta Verticale per le Spalle (Shoulder Press)',note_en:'Alternate weeks: odd week Incline Chest, even week Vertical Shoulder Press',ss:'A',ssPos:1},
+    {img:'incline_press',it:'A1 — Settimana dispari: Petto Inclinato (Panca Inclinata / Chest Press Inclinato) · Settimana pari: Spalle (Shoulder Press)',en:'A1 — Odd week: Incline Chest (Incline Bench Press / Incline Chest Press) · Even week: Shoulders (Shoulder Press)',s:1,r:'10-8 @1RIR',ss:'A',ssPos:1},
     {img:'dumbbell_row',it:'A2 Schiena: Rematore con Manubrio / Rematore Macchina / Pulley',en:'A2 Back: Dumbbell Row / Machine Row / Seated Cable Row',s:1,r:'10-8 @1RIR',ss:'A',ssPos:2},
     {img:'lateral_raise',it:'B1 Deltoidi Laterali: Alzate Laterali',en:'B1 Lateral Delts: Lateral Raises',s:1,r:'15-12 @1RIR',ss:'B',ssPos:1},
     {img:'rear_delt',it:'B2 Deltoidi Posteriori: Alzate Posteriori / Face Pull',en:'B2 Rear Delts: Rear Delt Fly / Face Pull',s:1,r:'15-12 @1RIR',ss:'B',ssPos:2},
@@ -7427,7 +7427,7 @@ const UOMO_FB2=[
     {img:'leg_extension',it:'Quadricipiti: Leg Press / Leg Extension',en:'Quads: Leg Press / Leg Extension',s:1,r:'15-12 Myo-Rep'},
     {img:'leg_curl',it:'Femorali: Leg Curl (seduto / sdraiato)',en:'Hamstrings: Leg Curl (seated / lying)',s:1,r:'15-12 Myo-Rep'},
     {img:'hip_thrust',it:'Glutei: Hip Thrust alla Macchina (facoltativo)',en:'Glutes: Machine Hip Thrust (optional)',s:1,r:'15-12 Myo-Rep'},
-    {img:'machine_press',it:'A1 Petto: Chest Press Inclinato alla Macchina',en:'A1 Chest: Machine Incline Chest Press',s:1,r:'15-12 Myo-Rep',note_it:'Settimane alterne: settimana dispari Petto Inclinato, settimana pari Shoulder Press alla Macchina (spinta verticale)',note_en:'Alternate weeks: odd week Incline Chest, even week Machine Shoulder Press (vertical push)',ss:'A',ssPos:1},
+    {img:'machine_press',it:'A1 — Settimana dispari: Chest Press Inclinato alla Macchina · Settimana pari: Shoulder Press alla Macchina',en:'A1 — Odd week: Machine Incline Chest Press · Even week: Machine Shoulder Press',s:1,r:'15-12 Myo-Rep',ss:'A',ssPos:1},
     {img:'machine_row',it:'A2 Schiena: Rematore alla Macchina / Lat Machine',en:'A2 Back: Machine Row / Lat Pulldown',s:1,r:'15-12 Myo-Rep',ss:'A',ssPos:2},
     {img:'lateral_raise',it:'B1 Deltoidi Laterali: Alzate Laterali alla Macchina',en:'B1 Lateral Delts: Machine Lateral Raise',s:1,r:'15-12 Myo-Rep',ss:'B',ssPos:1},
     {img:'reverse_fly',it:'B2 Deltoidi Posteriori: Pec Deck Inverso',en:'B2 Rear Delts: Reverse Pec Deck',s:1,r:'15-12 Myo-Rep',ss:'B',ssPos:2},
@@ -10579,7 +10579,7 @@ function renderDay(wId,day){
         ${pbhdLegsBtnHtml}
         ${day.exercises.map((ex,eIdx)=>{
             let h=renderEx(wId,day.id,eIdx,ex);
-            if(ex.ss&&ex.ssPos===1){h='<div style="margin:8px 6px;border:1.5px solid rgba(255,200,60,.55);border-radius:14px;overflow:hidden;background:rgba(255,200,60,.04)"><div style="padding:5px 12px;font-size:.62rem;font-weight:800;letter-spacing:.06em;color:rgba(255,200,60,.95);background:rgba(255,200,60,.10)">⚡ SUPERSET '+ex.ss+' — '+(lang==='it'?'esegui le due vaje di seguito, senza pausa':'perform both exercises back to back, no rest')+'</div>'+h;}
+            if(ex.ss&&ex.ssPos===1){h='<div style="margin:8px 6px;border:1.5px solid rgba(255,200,60,.55);border-radius:14px;overflow:hidden;background:rgba(255,200,60,.04)"><div style="padding:5px 12px;font-size:.62rem;font-weight:800;letter-spacing:.06em;color:rgba(255,200,60,.95);background:rgba(255,200,60,.10)">⚡ SUPERSET '+ex.ss+' — '+(lang==='it'?'esegui i due esercizi di seguito, senza pausa':'perform both exercises back to back, no rest')+'</div>'+h;}
             else if(ex.ss&&ex.ssPos===2){h=h+'</div>';}
             return h;}).join('')}
     </div>`;
