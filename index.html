@@ -837,6 +837,13 @@ html,body{height:100%}
       </button>
       <span class="prog-arr">›</span>
     </div>
+    <div class="prog-item" style="border:1.5px solid rgba(255,214,10,.3);background:rgba(255,214,10,.05)">
+      <button class="prog-item-btn" onclick="showView('uomo-inter-info-view')">
+        <div class="prog-item-name">📊 <span data-t="uo_btn">UoMo Intermediate — Lyle McDonald</span></div>
+        <div class="prog-item-sub"><span data-t="uo_sub">Upper / Lower / Full Body — 3 giorni, 2 varianti</span></div>
+      </button>
+      <span class="prog-arr">›</span>
+    </div>
     <div style="display:flex;align-items:center;gap:10px;margin:16px 0 10px">
       <div style="flex:1;height:1px;background:rgba(255,214,10,.25)"></div>
       <div style="font-size:.62rem;font-weight:800;color:rgba(255,214,10,.7);letter-spacing:2px;text-transform:uppercase;white-space:nowrap" data-t="freq_div_4_6">📅 4-6 GIORNI / SETT.</div>
@@ -2674,6 +2681,58 @@ html,body{height:100%}
 
 
   
+  <!-- UOMO INTERMEDIATE (LYLE MCDONALD) INFO VIEW -->
+  <div id="uomo-inter-info-view" class="view">
+    <div class="view-hdr">
+      <button onclick="goBack('uomini-inter-menu')" class="back-btn">← <span data-t="level_inter">Intermedio</span></button>
+    </div>
+    <div class="view-scroll">
+    <div class="view-title" style="font-size:1.7rem">📊 <span data-t="uo_title">UoMo Intermediate</span></div>
+    <div style="text-align:center;margin-bottom:12px;font-size:.8rem;color:rgba(255,255,255,.55)"><span data-t="uo_subtitle">Lyle McDonald — Upper / Lower / Full Body</span></div>
+    <button class="ai-send-btn" style="margin-bottom:14px;background:linear-gradient(135deg,#0047b3,var(--blue))" onclick="openWorkout('uomo_inter_1','uomo-inter-info-view')"><span data-t="uo_start1">💪 Vai alla Variante 1 (@1RIR)</span></button>
+    <button class="ai-send-btn" style="margin-bottom:14px;background:linear-gradient(135deg,#0047b3,var(--blue))" onclick="openWorkout('uomo_inter_2','uomo-inter-info-view')"><span data-t="uo_start2">💪 Vai alla Variante 2 (Myo-Rep)</span></button>
+
+    <div class="ai-block">
+      <div class="ai-block-title gold">📌 <span data-t="uo_var_title">Due Varianti</span></div>
+      <div class="ai-bullet"><span data-t="uo_var1">Variante 1 — Full Body con 1 serie @1RIR per esercizio</span></div>
+      <div class="ai-bullet"><span data-t="uo_var2">Variante 2 — Full Body con 1 serie Myo-Rep per esercizio</span></div>
+      <div class="ai-bullet"><span data-t="uo_var_same">Upper e Lower sono identici nelle due varianti</span></div>
+      <div class="ai-bullet"><span data-t="uo_rir">RIR = ripetizioni in riserva: 1RIR significa fermarsi 1 ripetizione prima del cedimento</span></div>
+    </div>
+
+    <div class="ai-block">
+      <div class="ai-block-title blue">🗓 <span data-t="uo_sched_title">Schema Settimanale — scegli uno</span></div>
+      <div class="ai-bullet"><span data-t="uo_rule">Tra il Full Body e un giorno Upper/Lower ci sono sempre almeno 2 giorni di pausa. La domenica è sempre libera.</span></div>
+    </div>
+
+    <div class="ai-block">
+      <div class="ai-block-title red">🗓 <span data-t="uo_opt_a">Opzione A</span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_mon">Lunedì</span></span><span class="ai-stat-val"><span data-t="uo_w_full">Full Body</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_thu">Giovedì</span></span><span class="ai-stat-val"><span data-t="uo_w_up">Upper</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_fri">Venerdì</span></span><span class="ai-stat-val"><span data-t="uo_w_lo">Lower</span></span></div>
+    </div>
+    <div class="ai-block">
+      <div class="ai-block-title red">🗓 <span data-t="uo_opt_b">Opzione B</span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_mon">Lunedì</span></span><span class="ai-stat-val"><span data-t="uo_w_up">Upper</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_tue">Martedì</span></span><span class="ai-stat-val"><span data-t="uo_w_lo">Lower</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_fri">Venerdì</span></span><span class="ai-stat-val"><span data-t="uo_w_full">Full Body</span></span></div>
+    </div>
+    <div class="ai-block">
+      <div class="ai-block-title red">🗓 <span data-t="uo_opt_c">Opzione C</span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_tue">Martedì</span></span><span class="ai-stat-val"><span data-t="uo_w_full">Full Body</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_fri">Venerdì</span></span><span class="ai-stat-val"><span data-t="uo_w_up">Upper</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_sat">Sabato</span></span><span class="ai-stat-val"><span data-t="uo_w_lo">Lower</span></span></div>
+    </div>
+    <div class="ai-block">
+      <div class="ai-block-title red">🗓 <span data-t="uo_opt_d">Opzione D</span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_tue">Martedì</span></span><span class="ai-stat-val"><span data-t="uo_w_up">Upper</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_wed">Mercoledì</span></span><span class="ai-stat-val"><span data-t="uo_w_lo">Lower</span></span></div>
+      <div class="ai-stat-row"><span class="ai-stat-label"><span data-t="uo_d_sat">Sabato</span></span><span class="ai-stat-val"><span data-t="uo_w_full">Full Body</span></span></div>
+    </div>
+
+    </div>
+  </div>
+
   <!-- ATTIVI VIEW -->
   <div id="attivi-view" class="view">
     <button onclick="goBack('home-view')" class="back-btn">← <span data-t="back_home">Home</span></button>
@@ -4346,6 +4405,17 @@ const T = {
     lyle_gbr_label:'GBR — Lyle McDonald',
     lyle_gbr_pills:[['2 Giorni','×2/sett.'],['Upper/Lower',''],['6-8 sett.','']],
     lyle_btn:'Lyle McDonald GBR', lyle_sub:'Generic Bulking Routine — Upper/Lower 4 giorni',
+    uo_btn:'UoMo Intermediate — Lyle McDonald', uo_sub:'Upper / Lower / Full Body — 3 giorni, 2 varianti',
+    uo_title:'UoMo Intermediate', uo_subtitle:'Lyle McDonald — Upper / Lower / Full Body',
+    uomo_inter_1_label:'UoMo Intermediate — Variante 1 (@1RIR)', uomo_inter_1_pills:[['3×','/ sett.'],['Upper/Lower/Full Body',''],['@1RIR','']], level_uomo_inter_1:'INTERMEDIO',
+    uomo_inter_2_label:'UoMo Intermediate — Variante 2 (Myo-Rep)', uomo_inter_2_pills:[['3×','/ sett.'],['Upper/Lower/Full Body',''],['Myo-Rep','']], level_uomo_inter_2:'INTERMEDIO',
+    uo_var_title:'Due Varianti', uo_var1:'Variante 1 — Full Body con 1 serie @1RIR per esercizio', uo_var2:'Variante 2 — Full Body con 1 serie Myo-Rep per esercizio', uo_var_same:'Upper e Lower sono identici nelle due varianti', uo_rir:'RIR = ripetizioni in riserva: 1RIR significa fermarsi 1 ripetizione prima del cedimento',
+    uo_sched_title:'Schema Settimanale — scegli uno', uo_rule:'Tra il Full Body e un giorno Upper/Lower ci sono sempre almeno 2 giorni di pausa. La domenica è sempre libera.',
+    uo_opt_a:'Opzione A', uo_opt_b:'Opzione B', uo_opt_c:'Opzione C', uo_opt_d:'Opzione D',
+    uo_w_full:'Full Body', uo_w_up:'Upper', uo_w_lo:'Lower',
+    uo_d_mon:'Lunedì', uo_d_tue:'Martedì', uo_d_wed:'Mercoledì', uo_d_thu:'Giovedì', uo_d_fri:'Venerdì', uo_d_sat:'Sabato',
+    uo_start1:'💪 Vai alla Variante 1 (@1RIR)', uo_start2:'💪 Vai alla Variante 2 (Myo-Rep)',
+    uo_b_lo:'GAMBE · GLUTEI · POLPACCI · ADDOME', uo_b_up:'PETTO · SCHIENA · SPALLE · BRACCIA', uo_b_fb:'GAMBE · PETTO · SCHIENA · SPALLE · BRACCIA · ADDOME',
     lyle_subtitle:'Generic Bulking Routine — Scienza applicata',
     lyle_start_btn:'💪 Vai al Programma GBR',
     lyle_warn_t:'Solo avanzati', lyle_warn:'Richiede almeno 2-3 anni di allenamento e buona tecnica su tutti gli esercizi fondamentali.',
@@ -6114,6 +6184,17 @@ en:{
     lyle_gbr_label:'GBR — Lyle McDonald',
     lyle_gbr_pills:[['2 Days','×2/week'],['Upper/Lower',''],['6-8 wks.','']],
     lyle_btn:'Lyle McDonald GBR', lyle_sub:'Generic Bulking Routine — Upper/Lower 4 days',
+    uo_btn:'UoMo Intermediate — Lyle McDonald', uo_sub:'Upper / Lower / Full Body — 3 days, 2 variants',
+    uo_title:'UoMo Intermediate', uo_subtitle:'Lyle McDonald — Upper / Lower / Full Body',
+    uomo_inter_1_label:'UoMo Intermediate — Variant 1 (@1RIR)', uomo_inter_1_pills:[['3×','/ week'],['Upper/Lower/Full Body',''],['@1RIR','']], level_uomo_inter_1:'INTERMEDIATE',
+    uomo_inter_2_label:'UoMo Intermediate — Variant 2 (Myo-Rep)', uomo_inter_2_pills:[['3×','/ week'],['Upper/Lower/Full Body',''],['Myo-Rep','']], level_uomo_inter_2:'INTERMEDIATE',
+    uo_var_title:'Two Variants', uo_var1:'Variant 1 — Full Body with 1 set @1RIR per exercise', uo_var2:'Variant 2 — Full Body with 1 Myo-Rep set per exercise', uo_var_same:'Upper and Lower are identical in both variants', uo_rir:'RIR = reps in reserve: 1RIR means stopping 1 rep short of failure',
+    uo_sched_title:'Weekly Schedule — pick one', uo_rule:'There are always at least 2 rest days between the Full Body day and an Upper/Lower day. Sunday is always off.',
+    uo_opt_a:'Option A', uo_opt_b:'Option B', uo_opt_c:'Option C', uo_opt_d:'Option D',
+    uo_w_full:'Full Body', uo_w_up:'Upper', uo_w_lo:'Lower',
+    uo_d_mon:'Monday', uo_d_tue:'Tuesday', uo_d_wed:'Wednesday', uo_d_thu:'Thursday', uo_d_fri:'Friday', uo_d_sat:'Saturday',
+    uo_start1:'💪 Go to Variant 1 (@1RIR)', uo_start2:'💪 Go to Variant 2 (Myo-Rep)',
+    uo_b_lo:'LEGS · GLUTES · CALVES · ABS', uo_b_up:'CHEST · BACK · SHOULDERS · ARMS', uo_b_fb:'LEGS · CHEST · BACK · SHOULDERS · ARMS · ABS',
     lyle_subtitle:'Generic Bulking Routine — Science-based',
     lyle_start_btn:'💪 Go to GBR Program',
     lyle_warn_t:'Advanced only', lyle_warn:'Requires at least 2-3 years of training and solid technique on all fundamental lifts.',
@@ -7285,6 +7366,51 @@ function applyTranslations(){
 
 // ─── WORKOUT DATA ──────────────────────────────────────────────────────────
 // Each exercise has it/en name separately
+const UOMO_UPPER=[
+    {it:'Panca Piana / Chest Press',en:'Bench Press / Chest Press',s:2,r:'@1RIR'},
+    {it:'Rematore con Manubrio / Rematore Macchina / Pulley',en:'Dumbbell Row / Machine Row / Seated Cable Row',s:2,r:'@1RIR'},
+    {it:'Panca Inclinata / Chest Press Inclinata',en:'Incline Press / Incline Chest Press',s:2,r:'@1RIR'},
+    {it:'Lat Machine / Lat Machine Presa Inversa',en:'Lat Pulldown / Underhand Lat Pulldown',s:2,r:'@1RIR'},
+    {it:'Alzate Laterali (manubri / cavi / macchina)',en:'Lateral Raises (dumbbells / cables / machine)',s:3,r:'@1RIR',sd:'2-3'},
+    {it:'Alzate Posteriori / Face Pull / Pec Deck Inverso',en:'Rear Delt Fly / Face Pull / Reverse Pec Deck',s:3,r:'@1RIR',sd:'2-3'},
+    {it:'Curl con Manubri / Curl ai Cavi / Curl con Bilanciere EZ',en:'Dumbbell Curl / Cable Curl / EZ-Bar Curl',s:3,r:'@1RIR',sd:'2-3'},
+    {it:'Pushdown ai Cavi / French Press / Estensioni sopra la Testa',en:'Triceps Pushdown / Skull Crusher / Overhead Extension',s:3,r:'@1RIR',sd:'2-3'}
+];
+const UOMO_LOWER=[
+    {it:'Squat / Hack Squat / Leg Press',en:'Squat / Hack Squat / Leg Press',s:2,r:'@1RIR'},
+    {it:'Stacco Rumeno / Good Morning',en:'Romanian Deadlift / Good Morning',s:2,r:'@1RIR'},
+    {it:'Leg Extension',en:'Leg Extension',s:2,r:'@1RIR'},
+    {it:'Leg Curl (seduto / sdraiato)',en:'Leg Curl (seated / lying)',s:2,r:'@1RIR'},
+    {it:'Hip Thrust',en:'Hip Thrust',s:2,r:'@1RIR'},
+    {it:'Macchina Adduttori',en:'Adductor Machine',s:2,r:'@1RIR'},
+    {it:'Macchina Abduttori',en:'Abductor Machine',s:2,r:'@1RIR'},
+    {it:'Polpacci in Piedi / Polpacci Seduto',en:'Standing Calf Raise / Seated Calf Raise',s:4,r:'@1RIR',sd:'3-4'},
+    {it:'Cable Crunch / Crunch alla Macchina / Sollevamento Gambe',en:'Cable Crunch / Machine Crunch / Leg Raise',s:3,r:'@1RIR',sd:'2-3'}
+];
+const UOMO_FB1=[
+    {it:'Squat / Hack Squat / Leg Press',en:'Squat / Hack Squat / Leg Press',s:1,r:'@1RIR'},
+    {it:'Stacco Rumeno / Good Morning',en:'Romanian Deadlift / Good Morning',s:1,r:'@1RIR'},
+    {it:'Leg Extension',en:'Leg Extension',s:1,r:'@1RIR'},
+    {it:'Leg Curl (seduto / sdraiato)',en:'Leg Curl (seated / lying)',s:1,r:'@1RIR'},
+    {it:'Hip Thrust',en:'Hip Thrust',s:1,r:'@1RIR'},
+    {it:'Macchina Adduttori',en:'Adductor Machine',s:1,r:'@1RIR'},
+    {it:'Macchina Abduttori',en:'Abductor Machine',s:1,r:'@1RIR'},
+    {it:'Polpacci in Piedi / Polpacci Seduto',en:'Standing Calf Raise / Seated Calf Raise',s:2,r:'@1RIR',sd:'1-2'},
+    {it:'Addominali / Lombari: Cable Crunch / Iperestensioni',en:'Abs / Low Back: Cable Crunch / Hyperextension',s:2,r:'@1RIR',sd:'1-2'},
+    {it:'Petto / Schiena (2 set in totale): Panca / Chest Press / Rematore / Lat Machine',en:'Chest / Back (2 sets total): Bench Press / Chest Press / Row / Lat Pulldown',s:2,r:'@1RIR'},
+    {it:'Spalle Laterali / Posteriori (1-2 set in totale): Alzate Laterali / Face Pull',en:'Medial / Rear Delts (1-2 sets total): Lateral Raises / Face Pull',s:2,r:'@1RIR',sd:'1-2'},
+    {it:'Bicipiti / Tricipiti (1-2 set in totale): Curl / Pushdown',en:'Biceps / Triceps (1-2 sets total): Curl / Pushdown',s:2,r:'@1RIR',sd:'1-2'}
+];
+const UOMO_FB2=[
+    {it:'Quadricipiti: Squat / Hack Squat / Leg Press / Leg Extension',en:'Quads: Squat / Hack Squat / Leg Press / Leg Extension',s:1,r:'Myo-Rep'},
+    {it:'Femorali: Leg Curl / Stacco Rumeno',en:'Hamstrings: Leg Curl / Romanian Deadlift',s:1,r:'Myo-Rep'},
+    {it:'Altro (glutei / adduttori / abduttori): Hip Thrust / Macchina Adduttori / Macchina Abduttori',en:'Other (glutes / adductors / abductors): Hip Thrust / Adductor Machine / Abductor Machine',s:1,r:'Myo-Rep'},
+    {it:'Polpacci in Piedi / Polpacci Seduto',en:'Standing Calf Raise / Seated Calf Raise',s:1,r:'Myo-Rep'},
+    {it:'Addominali / Lombari: Cable Crunch / Iperestensioni',en:'Abs / Low Back: Cable Crunch / Hyperextension',s:1,r:'Myo-Rep'},
+    {it:'Petto / Schiena: Panca / Chest Press / Rematore / Lat Machine',en:'Chest / Back: Bench Press / Chest Press / Row / Lat Pulldown',s:1,r:'Myo-Rep'},
+    {it:'Spalle Laterali / Posteriori: Alzate Laterali / Face Pull',en:'Medial / Rear Delts: Lateral Raises / Face Pull',s:1,r:'Myo-Rep'},
+    {it:'Bicipiti / Tricipiti: Curl / Pushdown',en:'Biceps / Triceps: Curl / Pushdown',s:1,r:'Myo-Rep'}
+];
 const WORKOUTS_BASE = {
     // ── LPP ──────────────────────────────────────────────────────────────
     lpp:{gender:'uomo',
@@ -8261,6 +8387,15 @@ const WORKOUTS_BASE = {
                 {it:'Alzate Laterali',en:'Lateral Raises',s:'2-4',r:'15-10',rest:'1-2 min'},
                 {it:'Esercizio Bicipiti',en:'Biceps Exercise',s:'3-4',r:'15-10',rest:'2 min'},
                 {it:'Esercizio Tricipiti',en:'Triceps Exercise',s:'3-4',r:'15-10',rest:'2 min'}]}]},
+
+    uomo_inter_1:{gender:'uomo',days:[
+        {id:'uomo_up',color:'var(--blue)',exercises:UOMO_UPPER},
+        {id:'uomo_lo',color:'var(--green)',exercises:UOMO_LOWER},
+        {id:'uomo_fb',color:'var(--red)',exercises:UOMO_FB1}]},
+    uomo_inter_2:{gender:'uomo',days:[
+        {id:'uomo_up',color:'var(--blue)',exercises:UOMO_UPPER},
+        {id:'uomo_lo',color:'var(--green)',exercises:UOMO_LOWER},
+        {id:'uomo_fb',color:'var(--red)',exercises:UOMO_FB2}]},
 
     smolov_jr:{gender:'uomo',
         note_it:'⚠️ <b>Corri su UNA alzata sola per ciclo</b> — squat OPPURE panca, non entrambe insieme. Fare Smolov Jr. su 2 alzate simultaneamente è sconsigliato anche per avanzati. Incremento settimanale: +5kg Squat, +2.5kg Panca. Recupera 3-5 min tra le serie. Nessun altro esercizio pesante durante il ciclo.',
@@ -9428,13 +9563,13 @@ function getWorkoutLocalized(wId){
     if(!base) return null;
     const labelMap = {
   torso_limbs: 'tl_label',
-  gpl_u:'gpl_u_label',lpp:'w_lpp_label','lyle_gbr':'lyle_gbr_label',abc_3day_u:'abc_3day_u_label',ul_2day_u:'ul_2day_u_label',pp23_inter_u:'pp23_inter_u_label',classic_4day_u:'classic_4day_u_label',ini_u:'w_iniu_label',ini_d:'w_inid_label',fb_ab_u:'fb_ab_u_label',ab_d:'ab_d_label',ul_d:'ul_d_label',quick_u:'quick_u_label',quick_u_basic:'quick_u_basic_label',quick_d:'quick_d_label',quick_d_basic:'quick_d_basic_label',dc_3day:'dc_3day_label',dc_4day:'dc_4day_label',mentzer_3day:'mentzer_label',mentzer_cons:'mentzer_label',dorian_bg:'dorian_bg_label','arthur-hit':'arthur_hit_label',ken_hit:'ken_hit_label',ken_bm:'ken_bm_label',ken_pp:'ken_pp_label',phat:'phat_label',phul:'phul_label',bret:'bret_label',ashley:'ashley_label',abc_u:'abc_u_label',ul_u_base:'ul_u_base_label',classic_4u:'classic_4u_label',ul_pb_u:'ul_pb_u_label',pb_fabio:'pb_fabio_label',pbhd_luka:'pbhd_luka_label',pp_d:'pp_d_label',lpp4_u:'lpp4_u_label',ws4sb_u:'ws4sb_u_label',madcow_u:'madcow_u_label',lpp30_u:'lpp30_u_label',meadows_ppl:'meadows_ppl_label',adv_lpp6_u:'adv_lpp6_u_label',lpp6_adv_luka:'lpp6_adv_luka_label',pp23_luka_u:'pp23_luka_u_label',poliquin_arms:'poliquin_arms_label',layne_arms:'layne_arms_label',meadows_arms:'meadows_arms_label',meadows_shoulders:'meadows_sh_label',dante_shoulders:'dante_sh_label',meadows_chest:'meadows_chest_label',carter_bb:'carter_bb_label',gironda_4day:'gironda_4day_label',gironda_fb:'gironda_fb_label',ss_u:'ss_u_label',candito_6wk:'candito_6wk_label',wendler_531:'wendler_531_label',texas_method:'texas_method_label',smolov_jr:'smolov_jr_label',hst_u:'hst_u_label',tls_d:'tls_d_label',tls_3d:'tls_3d_label',tls_4d:'tls_4d_label',lpp6_u:'lpp6_u_label',pp_luka_d:'pp_luka_d_label'};
+  gpl_u:'gpl_u_label',lpp:'w_lpp_label','lyle_gbr':'lyle_gbr_label',uomo_inter_1:'uomo_inter_1_label',uomo_inter_2:'uomo_inter_2_label',abc_3day_u:'abc_3day_u_label',ul_2day_u:'ul_2day_u_label',pp23_inter_u:'pp23_inter_u_label',classic_4day_u:'classic_4day_u_label',ini_u:'w_iniu_label',ini_d:'w_inid_label',fb_ab_u:'fb_ab_u_label',ab_d:'ab_d_label',ul_d:'ul_d_label',quick_u:'quick_u_label',quick_u_basic:'quick_u_basic_label',quick_d:'quick_d_label',quick_d_basic:'quick_d_basic_label',dc_3day:'dc_3day_label',dc_4day:'dc_4day_label',mentzer_3day:'mentzer_label',mentzer_cons:'mentzer_label',dorian_bg:'dorian_bg_label','arthur-hit':'arthur_hit_label',ken_hit:'ken_hit_label',ken_bm:'ken_bm_label',ken_pp:'ken_pp_label',phat:'phat_label',phul:'phul_label',bret:'bret_label',ashley:'ashley_label',abc_u:'abc_u_label',ul_u_base:'ul_u_base_label',classic_4u:'classic_4u_label',ul_pb_u:'ul_pb_u_label',pb_fabio:'pb_fabio_label',pbhd_luka:'pbhd_luka_label',pp_d:'pp_d_label',lpp4_u:'lpp4_u_label',ws4sb_u:'ws4sb_u_label',madcow_u:'madcow_u_label',lpp30_u:'lpp30_u_label',meadows_ppl:'meadows_ppl_label',adv_lpp6_u:'adv_lpp6_u_label',lpp6_adv_luka:'lpp6_adv_luka_label',pp23_luka_u:'pp23_luka_u_label',poliquin_arms:'poliquin_arms_label',layne_arms:'layne_arms_label',meadows_arms:'meadows_arms_label',meadows_shoulders:'meadows_sh_label',dante_shoulders:'dante_sh_label',meadows_chest:'meadows_chest_label',carter_bb:'carter_bb_label',gironda_4day:'gironda_4day_label',gironda_fb:'gironda_fb_label',ss_u:'ss_u_label',candito_6wk:'candito_6wk_label',wendler_531:'wendler_531_label',texas_method:'texas_method_label',smolov_jr:'smolov_jr_label',hst_u:'hst_u_label',tls_d:'tls_d_label',tls_3d:'tls_3d_label',tls_4d:'tls_4d_label',lpp6_u:'lpp6_u_label',pp_luka_d:'pp_luka_d_label'};
     const pillsMap = {
   torso_limbs: {
     it:[['4 Giorni',''],['Torso/Arti',''],['Intermedio','']],
     en:[['4 Days',''],['Torso/Limbs',''],['Intermediate','']]
   },
-  gpl_u:'gpl_u_pills',lpp:'w_lpp_pills','lyle_gbr':'lyle_gbr_pills',abc_3day_u:'abc_3day_u_pills',ul_2day_u:'ul_2day_u_pills',pp23_inter_u:'pp23_inter_u_pills',classic_4day_u:'classic_4day_u_pills',ini_u:'w_ini_pills',ini_d:'w_ini_pills',fb_ab_u:'fb_ab_u_pills',ab_d:'ab_d_pills',ul_d:'ul_d_pills',quick_u:'quick_u_pills',quick_u_basic:'quick_u_basic_pills',quick_d:'quick_d_pills',quick_d_basic:'quick_d_basic_pills',dc_3day:'dc_3day_pills',dc_4day:'dc_4day_pills',mentzer_3day:'mentzer_pills',mentzer_cons:'mentzer_pills',dorian_bg:'dorian_bg_pills','arthur-hit':'arthur_hit_pills',ken_hit:'ken_hit_pills',ken_bm:'ken_bm_pills',ken_pp:'ken_pp_pills',phat:'phat_pills',phul:'phul_pills',bret:'bret_pills',ashley:'ashley_pills',abc_u:'abc_u_pills',ul_u_base:'ul_u_base_pills',classic_4u:'classic_4u_pills',ul_pb_u:'ul_pb_u_pills',pb_fabio:'pb_fabio_pills','pbhd-luka':'pbhd_luka_pills','pbhd_luka':'pbhd_luka_pills',pp_d:'pp_d_pills',lpp4_u:'lpp4_u_pills',ws4sb_u:'ws4sb_u_pills',madcow_u:'madcow_u_pills',lpp30_u:'lpp30_u_pills',meadows_ppl:'meadows_ppl_pills',carter_bb:'carter_bb_pills',gironda_4day:'gironda_4day_pills',gironda_fb:'gironda_fb_pills',ss_u:'ss_u_pills',candito_6wk:'candito_6wk_pills',wendler_531:'wendler_531_pills',texas_method:'texas_method_pills',smolov_jr:'smolov_jr_pills',hst_u:'hst_u_pills',tls_d:'tls_d_pills',tls_3d:'tls_3d_pills',tls_4d:'tls_4d_pills',lpp6_u:'lpp6_u_pills'};
+  gpl_u:'gpl_u_pills',lpp:'w_lpp_pills','lyle_gbr':'lyle_gbr_pills',uomo_inter_1:'uomo_inter_1_pills',uomo_inter_2:'uomo_inter_2_pills',abc_3day_u:'abc_3day_u_pills',ul_2day_u:'ul_2day_u_pills',pp23_inter_u:'pp23_inter_u_pills',classic_4day_u:'classic_4day_u_pills',ini_u:'w_ini_pills',ini_d:'w_ini_pills',fb_ab_u:'fb_ab_u_pills',ab_d:'ab_d_pills',ul_d:'ul_d_pills',quick_u:'quick_u_pills',quick_u_basic:'quick_u_basic_pills',quick_d:'quick_d_pills',quick_d_basic:'quick_d_basic_pills',dc_3day:'dc_3day_pills',dc_4day:'dc_4day_pills',mentzer_3day:'mentzer_pills',mentzer_cons:'mentzer_pills',dorian_bg:'dorian_bg_pills','arthur-hit':'arthur_hit_pills',ken_hit:'ken_hit_pills',ken_bm:'ken_bm_pills',ken_pp:'ken_pp_pills',phat:'phat_pills',phul:'phul_pills',bret:'bret_pills',ashley:'ashley_pills',abc_u:'abc_u_pills',ul_u_base:'ul_u_base_pills',classic_4u:'classic_4u_pills',ul_pb_u:'ul_pb_u_pills',pb_fabio:'pb_fabio_pills','pbhd-luka':'pbhd_luka_pills','pbhd_luka':'pbhd_luka_pills',pp_d:'pp_d_pills',lpp4_u:'lpp4_u_pills',ws4sb_u:'ws4sb_u_pills',madcow_u:'madcow_u_pills',lpp30_u:'lpp30_u_pills',meadows_ppl:'meadows_ppl_pills',carter_bb:'carter_bb_pills',gironda_4day:'gironda_4day_pills',gironda_fb:'gironda_fb_pills',ss_u:'ss_u_pills',candito_6wk:'candito_6wk_pills',wendler_531:'wendler_531_pills',texas_method:'texas_method_pills',smolov_jr:'smolov_jr_pills',hst_u:'hst_u_pills',tls_d:'tls_d_pills',tls_3d:'tls_3d_pills',tls_4d:'tls_4d_pills',lpp6_u:'lpp6_u_pills'};
     const days = base.days.map(day=>{
         let badge, name;
         // DC 3-day: a=Upper A1, b=Lower B1, g1=Upper A2, g2=Lower B2, g3=Upper A3, full=Lower B3
@@ -9484,6 +9619,9 @@ function getWorkoutLocalized(wId){
         }else if(day.id==='tl_limbs_a'){badge=lang==='it'?'ARTI A':'LIMBS A';name=lang==='it'?'Gambe · Braccia':'Legs · Arms';
         }else if(day.id==='tl_torso_b'){badge=lang==='it'?'TORSO B':'TORSO B';name=lang==='it'?'Spalle · Schiena · Petto':'Shoulders · Back · Chest';
         }else if(day.id==='tl_limbs_b'){badge=lang==='it'?'ARTI B':'LIMBS B';name=lang==='it'?'Gambe · Braccia':'Legs · Arms';
+        }else if(day.id==='uomo_up'){badge=t('uo_b_up');name='';
+        }else if(day.id==='uomo_lo'){badge=t('uo_b_lo');name='';
+        }else if(day.id==='uomo_fb'){badge=t('uo_b_fb');name='';
         }else if(day.id==='lyle_ua'){badge=lang==='it'?'UPPER':'UPPER';name=lang==='it'?'Upper — Petto · Schiena · Spalle · Braccia':'Upper — Chest · Back · Shoulders · Arms';
         }else if(day.id==='lyle_la'){badge=lang==='it'?'LOWER':'LOWER';name=lang==='it'?'Lower — Gambe · Polpacci':'Lower — Legs · Calves';
         }else if(day.id==='lyle_ub'){badge='UPPER B';name=lang==='it'?'Upper B — Ipertrofia':'Upper B — Hypertrophy';
@@ -10505,7 +10643,7 @@ function renderEx(wId,dId,eIdx,ex){
               ${(lang==='it'?ex.note_it:ex.note_en) ? '<div style="font-size:.62rem;color:rgba(255,200,60,.75);font-weight:500;margin-top:2px;line-height:1.4">ℹ️ '+(lang==='it'?ex.note_it:ex.note_en)+'</div>' : ''}
             </div>
             <div class="ex-right">
-                <span class="chip">${ex.s}×${ex.r}</span>
+                <span class="chip">${ex.sd||ex.s}×${ex.r}</span>
                 ${prHtml}
                 
                 <span class="ex-arr" id="ar_${wId}_${dId}_${eIdx}">›</span>
@@ -11625,7 +11763,7 @@ function buildPR(){
   if(!el)return;
   const isIt=(typeof lang!=='undefined')?lang==='it':true;
   const byProgram={};
-  const allIds=Object.keys(WID_MAP).concat(['lpp','ini-u','ini-d','fb-ab-u','ul-2day-u','abc-3day-u','classic-4day-u','ul-u-base','abc-u','classic-4u','lyle-gbr','dc-3day','dc-4day','mentzer-3day','mentzer-cons','dorian-bg','arthur-hit','ken-hit','ken-bm','phat','phul','bret','ashley','ul-pb-u','lpp4-u','ws4sb-u','madcow-u','lpp30-u','lpp6-u','ken-pp','pp-luka-d','ss-u','wendler-531','texas-method','smolov-jr','hst-u','gironda-4day','gironda-fb','tls-d','tls-3d','tls-4d']);
+  const allIds=Object.keys(WID_MAP).concat(['lpp','ini-u','ini-d','fb-ab-u','ul-2day-u','abc-3day-u','classic-4day-u','ul-u-base','abc-u','classic-4u','lyle-gbr','uomo_inter_1','uomo_inter_2','dc-3day','dc-4day','mentzer-3day','mentzer-cons','dorian-bg','arthur-hit','ken-hit','ken-bm','phat','phul','bret','ashley','ul-pb-u','lpp4-u','ws4sb-u','madcow-u','lpp30-u','lpp6-u','ken-pp','pp-luka-d','ss-u','wendler-531','texas-method','smolov-jr','hst-u','gironda-4day','gironda-fb','tls-d','tls-3d','tls-4d']);
   allIds.forEach(wId=>{
     const w=getWorkoutLocalized(wId);if(!w)return;
     w.days.forEach(day=>{
