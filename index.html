@@ -7505,7 +7505,7 @@ const UOMO_FB2=[
     {img:'abs',it:'D1 Addominali: Crunch alla Macchina',en:'D1 Abs: Machine Crunch',s:1,r:'15-12 Myo-Rep',ss:'D',ssPos:1},
     {img:'hyperextension',it:'D2 Lombari: Iperestensioni alla Macchina',en:'D2 Low Back: Back Extension Machine',s:1,r:'15-12 Myo-Rep',ss:'D',ssPos:2}
 ];
-const _DN_REQ=e=>(e.img==='hip_thrust'||/Abdutt/.test(e.it))?{...e,it:e.it.replace(' (facoltativo)',''),en:e.en.replace(' (optional)','')}:e;
+const _DN_REQ=e=>(e.img==='hip_thrust'||/Abdutt|Addutt/.test(e.it))?{...e,it:e.it.replace(' (facoltativo)',''),en:e.en.replace(' (optional)','')}:e;
 const DONNA_UPPER=[{img:'shoulder_press',it:'Shoulder Press con Manubri / Military Press / Shoulder Press alla Macchina',en:'Dumbbell Shoulder Press / Military Press / Machine Shoulder Press',s:2,r:'10-8 @1RIR'}].concat(UOMO_UPPER.slice(1));
 const DONNA_LOWER=UOMO_LOWER.map(_DN_REQ);
 const _DN_A1=(e,n)=>(e.ss==='A'&&e.ssPos===1)?{...e,...n}:e;
