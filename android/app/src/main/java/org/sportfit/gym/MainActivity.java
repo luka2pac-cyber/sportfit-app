@@ -22,6 +22,8 @@ import androidx.webkit.WebViewFeature;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.Collections;
 
 /**
@@ -34,7 +36,11 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + HOST + "/assets/www/index.html";
 
+    private static final String RELEASES = "https://github.com/luka2pac-cyber/sportfit-app/releases/latest/download/";
+
     private WebView webView;
+    private boolean pageReady = false;
+    private String pendingUpdate = null; // version name of a newer APK, shown once the page is loaded
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -105,6 +111,8 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 if (!docStart) view.evaluateJavascript(tweaks, null); // fallback for old WebView versions
+                pageReady = true;
+                showUpdateIfReady();
             }
 
             @Override
@@ -120,7 +128,50 @@ public class MainActivity extends Activity {
             webView.restoreState(savedInstanceState);
         } else {
             webView.loadUrl(START_URL);
+            checkForUpdate();
         }
+    }
+
+    /** Reads version.json from the latest GitHub release; if it is newer than this APK, shows the update dialog. */
+    private void checkForUpdate() {
+        new Thread(() -> {
+            HttpURLConnection c = null;
+            try {
+                long installed = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                c = (HttpURLConnection) new URL(RELEASES + "version.json").openConnection();
+                c.setConnectTimeout(8000);
+                c.setReadTimeout(8000);
+                c.setInstanceFollowRedirects(true);
+                c.setUseCaches(false);
+                if (c.getResponseCode() != 200) return;
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                try (InputStream in = c.getInputStream()) {
+                    byte[] buf = new byte[4096];
+                    int n;
+                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                }
+                org.json.JSONObject j = new org.json.JSONObject(out.toString("UTF-8"));
+                long latest = j.getLong("versionCode");
+                final String name = j.optString("versionName", "");
+                if (latest > installed) {
+                    runOnUiThread(() -> {
+                        pendingUpdate = name;
+                        showUpdateIfReady();
+                    });
+                }
+            } catch (Exception ignored) {
+                // no internet or no release info: just skip the check
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }).start();
+    }
+
+    private void showUpdateIfReady() {
+        if (!pageReady || pendingUpdate == null || isFinishing()) return;
+        String v = pendingUpdate.replaceAll("[^0-9.]", "");
+        pendingUpdate = null;
+        webView.evaluateJavascript("window.sfApkUpdate&&sfApkUpdate('" + v + "','" + RELEASES + "SportFit-GYM.apk')", null);
     }
 
     private String readAsset(String name) {

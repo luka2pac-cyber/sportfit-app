@@ -75,6 +75,9 @@ jobs:
           "$BT/apksigner" verify --verbose --print-certs "$APK"
           "$BT/aapt2" dump badging "$APK" | head -3
           cp "$APK" SportFit-GYM.apk
+          # Read by the app at start-up to tell users a newer version exists.
+          echo "{\"versionCode\": $VERSION_CODE, \"versionName\": \"$VERSION_NAME\"}" > version.json
+          cat version.json
 
       - name: Publish release (official key)
         if: steps.key.outputs.official == 'true'
@@ -83,7 +86,9 @@ jobs:
           tag_name: apk-v${{ env.VERSION_NAME }}
           name: Sport&Fit GYM ${{ env.VERSION_NAME }}
           make_latest: true
-          files: SportFit-GYM.apk
+          files: |
+            SportFit-GYM.apk
+            version.json
 
       - name: Publish TEST pre-release (throwaway key)
         if: steps.key.outputs.official != 'true'
