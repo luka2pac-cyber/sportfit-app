@@ -1,4 +1,4 @@
-android/app/src/main/assets/
+android/app/src/main/assets/www/
 android/.gradle/
 android/**/build/
 *.jks

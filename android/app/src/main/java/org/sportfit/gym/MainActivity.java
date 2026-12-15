@@ -17,6 +17,12 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
 import androidx.webkit.WebViewAssetLoader;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.util.Collections;
 
 /**
  * Sport&Fit GYM — the app's index.html is packed inside the APK (assets/www)
@@ -57,7 +63,8 @@ public class MainActivity extends Activity {
                 b = insets.getSystemWindowInsetBottom();
             }
             v.setPadding(l, t, r, b);
-            return insets;
+            // Consume the insets so the WebView does not add the status bar height a second time.
+            return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : insets.consumeSystemWindowInsets();
         });
 
         WebSettings s = webView.getSettings();
@@ -68,6 +75,13 @@ public class MainActivity extends Activity {
         s.setSupportMultipleWindows(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        s.setTextZoom(100); // same text size as the web version, regardless of the phone's font-size setting
+
+        final String tweaks = readAsset("apk-tweaks.js");
+        final boolean docStart = WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT);
+        if (docStart) {
+            WebViewCompat.addDocumentStartJavaScript(webView, tweaks, Collections.singleton("https://" + HOST));
+        }
 
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .setDomain(HOST)
@@ -77,7 +91,20 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return loader.shouldInterceptRequest(request.getUrl());
+                Uri u = request.getUrl();
+                // Google Fonts are bundled in the APK: instant and offline.
+                if ("fonts.googleapis.com".equals(u.getHost())) {
+                    try {
+                        return new WebResourceResponse("text/css", "utf-8", getAssets().open("fonts/fonts.css"));
+                    } catch (Exception ignored) {
+                    }
+                }
+                return loader.shouldInterceptRequest(u);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (!docStart) view.evaluateJavascript(tweaks, null); // fallback for old WebView versions
             }
 
             @Override
@@ -93,6 +120,18 @@ public class MainActivity extends Activity {
             webView.restoreState(savedInstanceState);
         } else {
             webView.loadUrl(START_URL);
+        }
+    }
+
+    private String readAsset(String name) {
+        try (InputStream in = getAssets().open(name)) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            return out.toString("UTF-8");
+        } catch (Exception e) {
+            return "";
         }
     }
 
