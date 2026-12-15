@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Version comes from the GitHub Actions run number (see .github/workflows/build-apk.yml).
+def vCode = (System.getenv('VERSION_CODE') ?: '100').toInteger()
+def vName = System.getenv('VERSION_NAME') ?: '1.0.0'
+
+android {
+    namespace 'org.sportfit.gym'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'org.sportfit.gym'
+        minSdk 24
+        targetSdk 35
+        versionCode vCode
+        versionName vName
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KEYSTORE_PATH') ?: 'release.jks')
+            storePassword System.getenv('KEYSTORE_PASSWORD')
+            keyAlias System.getenv('KEY_ALIAS') ?: 'sportfit'
+            keyPassword System.getenv('KEYSTORE_PASSWORD')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

@@ -1,0 +1,95 @@
+name: Build Android APK
+
+# Builds the Sport&Fit GYM APK from the current index.html every time
+# index.html or the Android project changes, and publishes it as a GitHub Release.
+# Fixed download link for the website (always the newest signed build):
+#   https://github.com/luka2pac-cyber/sportfit-app/releases/latest/download/SportFit-GYM.apk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'sportfit-icon-*.png'
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        run: |
+          echo "VERSION_CODE=$((100 + ${{ github.run_number }}))" >> "$GITHUB_ENV"
+          echo "VERSION_NAME=1.0.${{ github.run_number }}" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Pack the web app into the APK
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp index.html manifest.json sportfit-icon-192.png sportfit-icon-512.png android/app/src/main/assets/www/
+
+      - name: Signing key
+        id: key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "official=true" >> "$GITHUB_OUTPUT"
+          else
+            # No secrets yet: throwaway key, published only as a TEST pre-release.
+            PW="test-$(openssl rand -hex 12)"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -storepass "$PW" -keypass "$PW" \
+              -alias sportfit -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Sport&Fit GYM TEST"
+            echo "KEYSTORE_PASSWORD=$PW" >> "$GITHUB_ENV"
+            echo "official=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build
+        working-directory: android
+        run: gradle --no-daemon assembleRelease
+
+      - name: Verify signature
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          "$BT/aapt2" dump badging "$APK" | head -3
+          cp "$APK" SportFit-GYM.apk
+
+      - name: Publish release (official key)
+        if: steps.key.outputs.official == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-v${{ env.VERSION_NAME }}
+          name: Sport&Fit GYM ${{ env.VERSION_NAME }}
+          make_latest: true
+          files: SportFit-GYM.apk
+
+      - name: Publish TEST pre-release (throwaway key)
+        if: steps.key.outputs.official != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-test-${{ github.run_number }}
+          name: TEST build ${{ github.run_number }} (temporary key — do not publish)
+          prerelease: true
+          make_latest: false
+          files: SportFit-GYM.apk
