@@ -4,6 +4,7 @@ name: Build Android APK
 # index.html or the Android project changes, and publishes it as a GitHub Release.
 # Fixed download link for the website (always the newest signed build):
 #   https://github.com/luka2pac-cyber/sportfit-app/releases/latest/download/SportFit-GYM.apk
+# Signed with the official key from repo secrets KEYSTORE_B64 + KEYSTORE_PASSWORD.
 
 on:
   push:
