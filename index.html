@@ -446,6 +446,16 @@ html,body{height:100%}
 .sf-hb .ic{width:1.6em;height:1.6em;flex:0 0 auto;stroke:var(--sf-red);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
 .sf-hb:active{background:var(--sf-red);border-color:var(--sf-red)}
 .sf-hb:active .ic{stroke:#fff}
+/* Home buttons — rounded list, red icon circles (design F, Dec 2026) */
+.sf-cta{gap:clamp(6px,1.2vh,10px)}
+.sf-hb{position:relative;justify-content:flex-start;gap:14px;padding:0 14px 0 10px;min-height:clamp(50px,7.2vh,60px);font-size:1.22rem;letter-spacing:.07em;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:linear-gradient(180deg,#1c1c1c,#0e0e0e);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.sf-hb::before{content:'';position:absolute;left:10px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--sf-red);transition:background .15s}
+.sf-hb>.ic{position:relative;margin:0 9px;width:22px;height:22px;stroke:#fff;stroke-width:2}
+.sf-hb>.sf-bico{position:relative;width:40px;height:40px;background:#fff;-webkit-mask-size:20px 28px;mask-size:20px 28px}
+.sf-hb:active{background:linear-gradient(180deg,#2a2a2a,#171717);border-color:rgba(255,255,255,.1)}
+.sf-hb:active::before{background:#fff}
+.sf-hb:active>.ic{stroke:var(--sf-red)}
+.sf-hb:active>.sf-bico{background:var(--sf-red)}
 .sf-hero .home-footer{margin:0 0 6px;color:rgba(255,255,255,.4);font-family:'Saira Condensed',sans-serif;font-weight:600;letter-spacing:.12em}
 .sf-install{background:rgba(17,17,17,.92);border-top:1px solid rgba(255,255,255,.1);padding:7px 14px calc(7px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px}
 .sf-install-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;background:var(--sf-red);color:#fff;border:1px solid var(--sf-red);border-radius:0;font-family:'Saira Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}

@@ -1,6 +1,6 @@
 // Sport&Fit GYM — APK only (not used by the web version).
 // Runs before the page: marks the app as installed (hides "Installa l'app")
-// and applies the APK home-screen layout (variant C1, Dec 2026).
+// and applies the APK home-screen layout (variant C1 + button design F, Dec 2026).
 (function () {
   try { Object.defineProperty(navigator, 'standalone', { get: function () { return true; } }); } catch (e) {}
   var css =
@@ -11,12 +11,12 @@
     '.lang-bar>span{font-size:.8rem!important}.lang-bar>div{height:10px!important}' +
     /* home: bigger logo, title and buttons filling the screen (C1) */
     '.sf-hero-c{padding:30px 14px 4px!important}' +
-    '.sf-logo{width:min(400px,92vw)!important;max-height:min(30vh,300px)!important}' +
-    '.sf-title-row{max-width:400px!important;margin-top:2vh!important}' +
-    '.sf-title span{font-size:min(1.7rem,7vw)!important}' +
-    '.sf-sil{height:min(84px,10vh)!important;width:min(48px,6vh)!important}' +
-    '.sf-cta{max-width:400px!important;gap:1.3vh!important;margin-top:2.4vh!important}' +
-    '.sf-hb{min-height:clamp(50px,7.4vh,70px)!important;font-size:min(1.8rem,7.4vw)!important}';
+    '.sf-logo{width:min(300px,76vw)!important;max-height:min(23vh,230px)!important}' +
+    '.sf-title-row{max-width:340px!important;margin-top:1.6vh!important}' +
+    '.sf-title span{font-size:min(1.35rem,6vw)!important}' +
+    '.sf-sil{height:min(60px,7.5vh)!important;width:min(34px,4.3vh)!important}' +
+    '.sf-cta{max-width:340px!important;margin-top:3vh!important}' +
+    '.sf-hb{min-height:60px!important}';
   function add() {
     if (document.getElementById('sf-apk-css')) return true;
     if (!document.head) return false;
