@@ -462,6 +462,13 @@ html,body{height:100%}
 .sf-install-btn svg{width:1.2em;height:1.2em;stroke:#fff;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .sf-install-btn:active{background:#fff;color:var(--sf-red);border-color:#fff}
 .sf-install-btn:active svg{stroke:var(--sf-red)}
+.sf-apk{display:none;position:fixed;z-index:800;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 10px);align-items:center;gap:8px;min-height:40px;padding:2px 12px 2px 10px;background:var(--sf-red);border:1px solid var(--sf-red);color:#fff;text-decoration:none;font-family:'Saira Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.06em;line-height:1;text-transform:uppercase}
+.sf-apk.show{display:flex}
+.sf-apk .a{width:22px;height:22px;flex:0 0 auto;color:#fff}
+.sf-apk .t{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.sf-apk .t small{font-size:.62rem;font-weight:600;letter-spacing:.1em;opacity:.85}
+.sf-apk:active{background:#fff;color:var(--sf-red);border-color:#fff}
+.sf-apk:active .a{color:var(--sf-red)}
 .sf-inst-ov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .sf-inst-box{width:100%;max-width:420px;background:#191919;border-top:3px solid var(--sf-red);padding:18px 18px 16px;color:#fff;font-family:Barlow,-apple-system,sans-serif}
 .sf-inst-box h3{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
@@ -477,6 +484,9 @@ html,body{height:100%}
 
 <div class="app-frame"></div>
 <div class="toast" id="toast"></div>
+
+<!-- ANDROID APK DOWNLOAD -->
+<a class="sf-apk" id="sfApkBtn" href="https://github.com/luka2pac-cyber/sportfit-app/releases/latest/download/SportFit-GYM.apk" rel="noopener"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="t"><small data-t="apk_small">Scarica per</small><span>Android APK</span></span></a>
 
 <!-- LANG BAR -->
 <div class="lang-bar">
@@ -4191,6 +4201,7 @@ const T = {
     btn_custom:'Voglio un programma su misura', btn_custom_sub:'Programma personalizzato con Sport&Fit',
     cancel_btn:'Annulla', confirm_btn:'Conferma',
     install_btn:'Installa l\'app',
+    apk_small:'Scarica per',
     install_title:'Aggiungi alla schermata Home',
     install_ios_1:'Tocca l\'icona <b>Condividi</b> ⎙ (in Safari, se non la vedi, tocca prima <b>•••</b>).',
     install_ios_2:'Scorri e scegli <b>Aggiungi alla schermata Home</b>.',
@@ -5955,6 +5966,7 @@ en:{
     btn_custom:'I want a custom program', btn_custom_sub:'Personalized program with Sport&Fit',
     cancel_btn:'Cancel', confirm_btn:'Confirm',
     install_btn:'Install the app',
+    apk_small:'Download for',
     install_title:'Add to Home Screen',
     install_ios_1:'Tap the <b>Share</b> icon ⎙ (in Safari, if you don\'t see it, tap <b>•••</b> first).',
     install_ios_2:'Scroll down and choose <b>Add to Home Screen</b>.',
@@ -11989,6 +12001,8 @@ window.addEventListener('beforeinstallprompt',function(){setTimeout(sfOfferInsta
 window.addEventListener('appinstalled',function(){window._sfDeferredPrompt=null;var o=document.getElementById('sfInstOv');if(o)o.remove();try{showToast(t('install_done'));}catch(e){}sfUpdateInstallBar();});
 try{window.matchMedia('(display-mode: standalone)').addEventListener('change',sfUpdateInstallBar);}catch(e){}
 sfUpdateInstallBar();
+/* Pulsante "Scarica APK": solo nel browser Android (non nell'app APK/WebView, non nella PWA installata) */
+(function(){try{var ua=navigator.userAgent||'';var b=document.getElementById('sfApkBtn');if(b&&/Android/i.test(ua)&&!/; wv\)/.test(ua)&&!sfIsStandalone())b.classList.add('show');}catch(e){}})();
 </script>
 </body>
 </html>
